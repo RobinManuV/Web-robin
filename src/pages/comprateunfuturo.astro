@@ -1,0 +1,328 @@
+---
+import '../styles/pages/landing-10euros.css';
+// Landing "Cómprate un futuro mejor" (/comprateunfuturo/): campaña del vídeo "qué te compras en Holanda con 10 €".
+// El mensaje no es lo que compras con 10 €, sino que estudiar allí vale menos de lo que crees:
+// la matrícula pública (2.694 €/año) sale a 7,38 € al día.
+// Arriba, un billete de 10 € (diseño propio de Robin, no el billete real) que entra al hacer scroll y se rodea de
+// 4 highlights. Reservar llamada está siempre a mano (botones + barra fija) y el formulario va al final.
+// Leads y reservas llegan con la etiqueta "10euros". Solo existe en español (SOLO_ES).
+//
+// Fuentes de las cifras (revisar si cambian):
+//  - Matrícula UE 2026-27: 2.694 € (Rijksoverheid, wettelijk collegegeld; misma cifra que src/data/destinos-guia.js)
+//  - 5 universidades holandesas en el top 100 mundial: THE World University Rankings 2027 (sept. 2026)
+//  - 129.764 estudiantes internacionales de 171 países: Nuffic 2025-26 / NOS
+//  - Privadas en España de 5.500 € a 43.800 €/año: post del blog precio-universidad-privada-espana-2026-2027
+import Base from '../layouts/Base.astro';
+import BookingWidget from '../components/BookingWidget.astro';
+import LeadForm from '../components/LeadForm.astro';
+
+const TAG = '10euros';
+const MATRICULA = 2694;
+const AL_DIA = (MATRICULA / 365).toFixed(2).replace('.', ','); // 7,38
+
+const highlights = [
+  { k: '3', unit: 'años', title: 'Y tienes tu grado', text: 'Grados universitarios de 3 años. Sales antes al mercado laboral.' },
+  { k: '100%', unit: 'en inglés', title: 'Desde el primer día', text: 'Grados enteros en inglés. Tu idioma de trabajo, desde la primera clase.' },
+  { k: 'Top', unit: '100', title: 'Públicas y de las mejores', text: '5 universidades holandesas entre las 100 mejores del mundo (THE 2027).' },
+  { k: '171', unit: 'países', title: 'Ambiente internacional', text: 'Más de 129.000 estudiantes internacionales. Tu clase es el mundo.' },
+];
+
+// Patrón del billete (guilloché): círculos concéntricos generados
+const rosetas = Array.from({ length: 14 }, (_, i) => 18 + i * 7);
+---
+
+<Base
+  pageClass="page-te"
+  title="Cómprate un futuro mejor: estudiar en Holanda por 7,38 € al día | Project Robin"
+  description="Estudiar en Holanda vale menos de lo que crees: universidad pública por 7,38 € al día. Grados de 3 años, en inglés, en universidades del top 100. Reserva tu llamada gratis."
+>
+  <!-- 1 · EL BILLETE -->
+  <section class="te-scroll" data-te aria-labelledby="te-h1">
+    <div class="te-sticky">
+      <header class="te-title">
+        <p class="te-eyebrow">¿Qué te compras con 10 € en Holanda?</p>
+        <h1 class="display te-h1" id="te-h1">Cómprate un <span class="te-hl">futuro mejor</span></h1>
+        <p class="te-sub">Vale menos de lo que crees.</p>
+      </header>
+
+      <div class="te-stage">
+        <ul class="te-hls" aria-label="Lo que te llevas">
+          {
+            highlights.map((h, i) => (
+              <li class={`te-hl-card te-hl-${i + 1}`} data-te-hl>
+                <p class="te-hl-k">
+                  {h.k} <span>{h.unit}</span>
+                </p>
+                <p class="te-hl-title">{h.title}</p>
+                <p class="te-hl-text">{h.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="te-bill-wrap" data-te-bill aria-hidden="true">
+          <div class="te-bill" data-te-bill-in>
+            <svg viewBox="0 0 380 200" class="te-bill-svg" role="img">
+              <defs>
+                <linearGradient id="teBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f4a08f" />
+                  <stop offset=".45" stop-color="#e8705f" />
+                  <stop offset="1" stop-color="#c84a3f" />
+                </linearGradient>
+                <linearGradient id="teHolo" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f6e7b0" />
+                  <stop offset=".25" stop-color="#bfe6e0" />
+                  <stop offset=".5" stop-color="#d9c6f2" />
+                  <stop offset=".75" stop-color="#f7d2a6" />
+                  <stop offset="1" stop-color="#bfe6e0" />
+                </linearGradient>
+                <clipPath id="teClip"><rect x="0" y="0" width="380" height="200" rx="12" /></clipPath>
+              </defs>
+              <g clip-path="url(#teClip)">
+                <rect width="380" height="200" fill="url(#teBg)" />
+                <!-- guilloché -->
+                <g fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1">
+                  {rosetas.map((r) => <circle cx="250" cy="100" r={r} />)}
+                  {rosetas.map((r) => <circle cx="268" cy="100" r={r} />)}
+                </g>
+                <g fill="none" stroke="#7a2620" stroke-opacity=".18" stroke-width=".8">
+                  <path d="M0 160 Q 95 120 190 160 T 380 160" />
+                  <path d="M0 170 Q 95 130 190 170 T 380 170" />
+                  <path d="M0 180 Q 95 140 190 180 T 380 180" />
+                  <path d="M0 40 Q 95 0 190 40 T 380 40" />
+                  <path d="M0 30 Q 95 -10 190 30 T 380 30" />
+                </g>
+                <!-- banda holográfica -->
+                <rect x="300" y="0" width="26" height="200" fill="url(#teHolo)" opacity=".9" />
+                <!-- textos -->
+                <text x="24" y="66" class="te-svg-10">10</text>
+                <text x="24" y="92" class="te-svg-small">EURO · FUTURO</text>
+                <text x="150" y="112" class="te-svg-robin">ROBIN</text>
+                <text x="150" y="134" class="te-svg-small">PROJECT ROBIN · HOLANDA</text>
+                <text x="352" y="186" text-anchor="end" class="te-svg-10b">10</text>
+                <text x="24" y="182" class="te-svg-small te-svg-serial">RB 2027 · 0010</text>
+                <circle cx="342" cy="34" r="14" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" />
+                <text x="342" y="40" text-anchor="middle" class="te-svg-eur">€</text>
+              </g>
+              <rect x="1" y="1" width="378" height="198" rx="12" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" />
+            </svg>
+            <span class="te-shine" data-te-shine></span>
+          </div>
+          <span class="te-bill-shadow" data-te-shadow></span>
+        </div>
+      </div>
+
+      <div class="te-actions">
+        <a class="btn te-btn-main" href="#reserva">Reserva tu llamada gratis</a>
+        <p class="te-hint" data-te-hint aria-hidden="true">
+          <span>Baja y mira lo que te llevas</span>
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · HAZ CUENTAS -->
+  <section class="te-math">
+    <div class="container te-math-grid">
+      <div class="te-math-copy">
+        <p class="eyebrow te-eyebrow-dark">Haz cuentas</p>
+        <h2 class="display-md">Tu universidad en Holanda: <span class="te-price" data-te-count data-to={AL_DIA}>{AL_DIA} €</span> al día</h2>
+        <p class="lead">
+          La matrícula pública para estudiantes europeos es de <strong>2.694 € al año</strong>. Divide entre 365. Te sobra
+          para un café con el cambio de este billete.
+        </p>
+        <a class="btn te-btn-big" href="#reserva">Quiero mi futuro</a>
+      </div>
+      <ul class="te-compare">
+        <li class="te-compare-row te-compare-nl">
+          <span class="te-compare-label">Universidad pública en Holanda</span>
+          <span class="te-compare-val">2.694 €<small>/año</small></span>
+          <span class="te-bar" style="--w: 6.2%"></span>
+        </li>
+        <li class="te-compare-row">
+          <span class="te-compare-label">Universidad privada en España</span>
+          <span class="te-compare-val">5.500 – 43.800 €<small>/año</small></span>
+          <span class="te-bar te-bar-range" style="--from: 12.6%"></span>
+        </li>
+        <li class="te-compare-total">
+          <span>Grado completo en Holanda (3 años)</span>
+          <strong>8.082 € de matrícula</strong>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 · RESERVA -->
+  <section class="te-book" id="reserva">
+    <div class="container te-book-grid">
+      <div class="te-book-head">
+        <p class="eyebrow text-accent">Llamada gratis · 30 minutos</p>
+        <h2 class="display-md">Invierte 30 minutos. Te sale gratis.</h2>
+        <p class="lead">Elige hora y te llamamos. Te decimos qué carrera encaja contigo, dónde y cuánto te costará de verdad.</p>
+      </div>
+      <div class="te-book-card">
+        <BookingWidget tag={TAG} compact submitLabel="Reservar mi llamada gratis">
+          <p slot="fallback" class="b-fallback">¿Ningún horario te encaja? <a href="#formulario">Déjanos tus datos</a></p>
+        </BookingWidget>
+      </div>
+      <div class="te-book-extra">
+        <ul class="te-robin">
+          <li><strong>Elegimos carrera contigo</strong>, no por ti.</li>
+          <li><strong>Hacemos tu aplicación contigo</strong>: cartas, documentos y plazos.</li>
+          <li><strong>Llegas con alojamiento asegurado</strong> desde el principio del proceso.</li>
+        </ul>
+        <p class="te-book-alt">¿No te encaja ninguna hora? <a href="#formulario">Déjanos tus datos y te llamamos</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · FORMULARIO -->
+  <section class="te-final" id="formulario">
+    <div class="container te-final-grid">
+      <div>
+        <p class="eyebrow te-eyebrow-dark">¿Prefieres que te llamemos?</p>
+        <h2 class="display-md">Tu futuro, a un mensaje</h2>
+        <p class="lead">Déjanos tus datos y te contactamos en menos de 24 horas laborables. Sin compromiso.</p>
+      </div>
+      <div class="te-form-card">
+        <LeadForm form="contacto" tag={TAG} servicio="Asesoramiento Completo" submitLabel="Quiero mi futuro" />
+      </div>
+    </div>
+    <p class="container te-source">
+      Cifras: matrícula UE 2026-27 (Rijksoverheid), THE World University Rankings 2027, Nuffic 2025-26. El billete de esta página es una ilustración de Project Robin.
+    </p>
+  </section>
+
+  <!-- Reservar, siempre a un toque -->
+  <div class="te-bar-fixed" data-te-bar>
+    <a class="btn" href="#reserva">Reserva tu llamada gratis</a>
+  </div>
+</Base>
+
+<script>
+  // ---------- Billete ligado al scroll (animación corta) ----------
+  //   0.00–0.38  el billete entra revoloteando desde arriba y se coloca en el centro
+  //   0.30–0.82  aparecen los 4 highlights alrededor, uno detrás de otro
+  //   0.82–1.00  brillo final y el botón late
+  const root = document.querySelector('[data-te]');
+  if (root) {
+    const $ = (s) => root.querySelector(s);
+    const bill = $('[data-te-bill-in]');
+    const shadow = $('[data-te-shadow]');
+    const shine = $('[data-te-shine]');
+    const hint = $('[data-te-hint]');
+    const hls = [...root.querySelectorAll('[data-te-hl]')];
+    const sticky = $('.te-sticky');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const seg = (p, a, b) => clamp((p - a) / (b - a));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+    const easeBack = (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
+
+    root.classList.add('is-js');
+
+    const apply = (p) => {
+      // Entrada del billete: cae desde arriba, girando y "revoloteando"
+      const t = easeOut(seg(p, 0, 0.38));
+      const flutter = Math.sin(p * 38) * (1 - t);
+      const y = lerp(innerWidth <= 760 ? 4 : -22, 0, t); // % de su alto (en móvil no sube para no tapar el título)
+      const rz = lerp(-16, -4, t) + flutter * 8;
+      const rx = lerp(38, 8, t) + flutter * 12;
+      const ry = lerp(-24, 0, t);
+      const s = lerp(0.78, 1, t);
+      bill.style.transform = `translate3d(0, ${y}%, 0) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s})`;
+      bill.style.opacity = String(clamp(0.85 + t));
+      shadow.style.opacity = String(0.15 + 0.6 * t);
+      shadow.style.transform = `translateX(-50%) scale(${lerp(0.5, 1, t)})`;
+      // Brillo que cruza el billete
+      shine.style.setProperty('--x', `${lerp(-60, 160, seg(p, 0.25, 0.95))}%`);
+      hint.style.opacity = String(1 - seg(p, 0, 0.08));
+
+      // Highlights
+      hls.forEach((el, i) => {
+        const h = seg(p, 0.3 + i * 0.12, 0.44 + i * 0.12);
+        const e = easeBack(h);
+        el.style.opacity = String(clamp(h * 2));
+        el.style.transform = h >= 1 ? 'none' : `translate3d(0, ${(1 - h) * 22}px, 0) scale(${0.6 + 0.4 * e})`;
+        el.classList.toggle('is-on', h > 0.6);
+      });
+      root.classList.toggle('is-done', p > 0.84);
+    };
+
+    let target = 0;
+    let cur = 0;
+    let raf = 0;
+    const readScroll = () => {
+      const r = root.getBoundingClientRect();
+      const top = parseFloat(getComputedStyle(sticky).top) || 0;
+      const total = root.offsetHeight - sticky.offsetHeight;
+      target = clamp((top - r.top) / Math.max(1, total));
+    };
+    const tick = () => {
+      cur += (target - cur) * 0.12;
+      if (Math.abs(target - cur) < 0.0005) cur = target;
+      apply(cur);
+      raf = cur === target ? 0 : requestAnimationFrame(tick);
+    };
+    const kick = () => {
+      readScroll();
+      if (reduce.matches) {
+        cur = target;
+        apply(cur);
+        return;
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', kick);
+    readScroll();
+    cur = target;
+    apply(cur);
+  }
+
+  // ---------- Contador "7,38 €" al entrar en pantalla ----------
+  const counter = document.querySelector('[data-te-count]');
+  if (counter && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const to = parseFloat(counter.dataset.to.replace(',', '.'));
+    const fmt = (v) => `${v.toFixed(2).replace('.', ',')} €`;
+    counter.textContent = fmt(10);
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const run = (now) => {
+        const k = Math.min(1, (now - t0) / 1100);
+        counter.textContent = fmt(10 - (10 - to) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(run);
+      };
+      requestAnimationFrame(run);
+    }, { threshold: 0.6 });
+    io.observe(counter);
+  }
+
+  // ---------- Barra fija "Reserva tu llamada" ----------
+  const bar = document.querySelector('[data-te-bar]');
+  const hero = document.querySelector('[data-te]');
+  const book = document.getElementById('reserva');
+  const form = document.getElementById('formulario');
+  if (bar && hero && book && form) {
+    const onScreen = (el) => {
+      const r = el.getBoundingClientRect();
+      return r.top < innerHeight * 0.85 && r.bottom > innerHeight * 0.15;
+    };
+    const sync = () => {
+      const pastHero = hero.getBoundingClientRect().bottom < innerHeight * 0.6;
+      bar.classList.toggle('is-on', pastHero && !onScreen(book) && !onScreen(form));
+    };
+    addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  }
+
+  // Mensaje del formulario ya escrito (menos fricción)
+  const msg = document.querySelector('.page-te #formulario textarea');
+  if (msg && !msg.value) msg.value = 'Hola, quiero información para estudiar en Holanda.';
+</script>
