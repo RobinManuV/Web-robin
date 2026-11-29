@@ -67,70 +67,112 @@ const rosetas = Array.from({ length: 14 }, (_, i) => 18 + i * 7);
             <svg viewBox="0 0 380 200" class="te-bill-svg" role="img">
               <defs>
                 <linearGradient id="teBg" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#f6c9a8" />
-                  <stop offset=".3" stop-color="#ef9a74" />
-                  <stop offset=".65" stop-color="#e2674f" />
-                  <stop offset="1" stop-color="#cf4f3f" />
+                  <stop offset="0" stop-color="#f8ece2" />
+                  <stop offset=".34" stop-color="#f6dcc8" />
+                  <stop offset=".5" stop-color="#ee9c86" />
+                  <stop offset=".62" stop-color="#e86e72" />
+                  <stop offset="1" stop-color="#de5560" />
                 </linearGradient>
+                <radialGradient id="teSun" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0" stop-color="#f9b25a" />
+                  <stop offset=".7" stop-color="#f39a55" />
+                  <stop offset="1" stop-color="#f39a55" stop-opacity="0" />
+                </radialGradient>
                 <linearGradient id="teHolo" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#e9ecef" />
-                  <stop offset=".2" stop-color="#c9d6df" />
-                  <stop offset=".4" stop-color="#f2e9d0" />
-                  <stop offset=".6" stop-color="#d6cbe8" />
-                  <stop offset=".8" stop-color="#cfe3dc" />
-                  <stop offset="1" stop-color="#e9ecef" />
+                  <stop offset="0" stop-color="#cfd8e2" />
+                  <stop offset=".25" stop-color="#9fb4cf" />
+                  <stop offset=".5" stop-color="#e4e8ef" />
+                  <stop offset=".75" stop-color="#7f9cc7" />
+                  <stop offset="1" stop-color="#cfd8e2" />
                 </linearGradient>
                 <linearGradient id="teEmerald" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#2f9e7f" />
-                  <stop offset="1" stop-color="#1d5f8a" />
+                  <stop offset="0" stop-color="#3bbf5c" />
+                  <stop offset=".5" stop-color="#139447" />
+                  <stop offset="1" stop-color="#0b6a35" />
                 </linearGradient>
-                <clipPath id="teClip"><rect x="0" y="0" width="380" height="200" rx="8" /></clipPath>
+                <pattern id="teHatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                  <path d="M0 0 V4" stroke="#b9323c" stroke-width="1.4" />
+                </pattern>
+                <clipPath id="teClip"><rect x="0" y="0" width="380" height="200" rx="6" /></clipPath>
               </defs>
               <g clip-path="url(#teClip)">
                 <rect width="380" height="200" fill="url(#teBg)" />
+                <!-- bandas superior e inferior -->
+                <rect x="0" y="0" width="380" height="7" fill="#e7707a" opacity=".55" />
+                <rect x="0" y="193" width="380" height="7" fill="#e7707a" opacity=".55" />
+                <rect x="358" y="0" width="22" height="200" fill="url(#teHatch)" opacity=".75" />
+                <!-- sol naranja detrás del 10 -->
+                <circle cx="168" cy="92" r="88" fill="url(#teSun)" opacity=".85" />
                 <!-- trama fina -->
-                <g fill="none" stroke="#fff" stroke-opacity=".14" stroke-width=".7">
-                  {rosetas.map((r) => <circle cx="120" cy="104" r={r} />)}
+                <g fill="none" stroke="#c9454c" stroke-opacity=".12" stroke-width=".6">
+                  {rosetas.map((r) => <circle cx="270" cy="110" r={r * 1.4} />)}
                 </g>
-                <g fill="none" stroke="#7a2620" stroke-opacity=".14" stroke-width=".7">
-                  <path d="M0 176 Q 95 150 190 176 T 380 176" />
-                  <path d="M0 184 Q 95 158 190 184 T 380 184" />
-                  <path d="M0 24 Q 95 -2 190 24 T 380 24" />
-                </g>
-                <!-- ventana románica -->
-                <g fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linejoin="round">
-                  <path d="M150 168 V96 a44 44 0 0 1 88 0 V168" />
-                  <path d="M163 168 V100 a31 31 0 0 1 62 0 V168" />
-                  <path d="M176 168 V104 a18 18 0 0 1 36 0 V168" stroke-opacity=".55" />
-                  <path d="M142 168 h104 M142 174 h104" />
-                  <path d="M150 96 h-8 M246 96 h-8" />
-                </g>
-                <g fill="#fff" fill-opacity=".22"><path d="M176 168 V104 a18 18 0 0 1 36 0 V168 Z" /></g>
-                <!-- estrellas -->
+                <!-- bandera -->
+                <rect x="22" y="16" width="40" height="27" fill="#2b4fa2" />
                 <g fill="#ffd54a">
                   {Array.from({ length: 12 }, (_, i) => {
                     const a = (i / 12) * Math.PI * 2;
-                    const cx = 300 + Math.cos(a) * 22;
-                    const cy = 62 + Math.sin(a) * 22;
-                    return <path transform={`translate(${cx} ${cy}) scale(.32)`} d="M0-10 2.9-3.1 10.5-3.1 4.3 1.4 6.6 8.6 0 4.2-6.6 8.6-4.3 1.4-10.5-3.1-2.9-3.1Z" />;
+                    return <circle cx={42 + Math.cos(a) * 8.5} cy={29.5 + Math.sin(a) * 8.5} r="1.3" />;
                   })}
                 </g>
-                <!-- banda plateada -->
-                <rect x="338" y="0" width="22" height="200" fill="url(#teHolo)" />
-                <g fill="none" stroke="#9aa7b3" stroke-opacity=".7" stroke-width=".8">
-                  <circle cx="349" cy="48" r="7" /><circle cx="349" cy="100" r="7" /><circle cx="349" cy="152" r="7" />
+                <!-- firma: Project Robin -->
+                <text x="22" y="62" class="te-svg-sign">Project Robin</text>
+                <path d="M22 66 q 18 -6 44 0" stroke="#5a2a2a" stroke-opacity=".6" fill="none" stroke-width=".8" />
+                <!-- iniciales verticales -->
+                <text x="12" y="186" transform="rotate(-90 12 186)" class="te-svg-tiny">BCE ECB ЕЦБ EZB EKP EKT EKB BCE EBC</text>
+                <!-- estrellas -->
+                <g fill="none" stroke="#e0784d" stroke-width="1.2">
+                  <path transform="translate(118 74) scale(.95)" d="M0-10 2.9-3.1 10.5-3.1 4.3 1.4 6.6 8.6 0 4.2-6.6 8.6-4.3 1.4-10.5-3.1-2.9-3.1Z" />
+                  <path transform="translate(212 50) scale(.75)" d="M0-10 2.9-3.1 10.5-3.1 4.3 1.4 6.6 8.6 0 4.2-6.6 8.6-4.3 1.4-10.5-3.1-2.9-3.1Z" />
                 </g>
-                <!-- textos -->
-                <text x="16" y="58" class="te-svg-10">10</text>
-                <text x="18" y="76" class="te-svg-small">EURO</text>
-                <text x="18" y="88" class="te-svg-small">ΕΥΡΩ</text>
-                <text x="18" y="186" class="te-svg-10e" fill="url(#teEmerald)">10</text>
-                <text x="300" y="170" text-anchor="middle" class="te-svg-10b">10</text>
-                <text x="268" y="122" class="te-svg-small te-svg-robin">PROJECT ROBIN</text>
+                <g fill="#f2c94c">
+                  <path transform="translate(104 104) scale(.9)" d="M0-10 2.9-3.1 10.5-3.1 4.3 1.4 6.6 8.6 0 4.2-6.6 8.6-4.3 1.4-10.5-3.1-2.9-3.1Z" />
+                  <path transform="translate(112 136) scale(.85)" d="M0-10 2.9-3.1 10.5-3.1 4.3 1.4 6.6 8.6 0 4.2-6.6 8.6-4.3 1.4-10.5-3.1-2.9-3.1Z" />
+                  <path transform="translate(236 162) scale(.6)" d="M0-10 2.9-3.1 10.5-3.1 4.3 1.4 6.6 8.6 0 4.2-6.6 8.6-4.3 1.4-10.5-3.1-2.9-3.1Z" />
+                </g>
+                <g fill="#f2c94c" opacity=".8">
+                  {Array.from({ length: 22 }, (_, i) => (
+                    <circle cx={74 + (i % 5) * 7 + ((i * 13) % 5)} cy={78 + Math.floor(i / 5) * 9 + ((i * 7) % 4)} r="1.1" />
+                  ))}
+                </g>
+                <!-- portada románica -->
+                <g fill="none" stroke="#b22a33" stroke-linejoin="round">
+                  <path d="M196 178 V112 a64 64 0 0 1 128 0 V178" stroke-width="2.4" />
+                  <path d="M204 178 V114 a56 56 0 0 1 112 0 V178" stroke-width="1.4" />
+                  <path d="M212 178 V116 a48 48 0 0 1 96 0 V178" stroke-width="2" />
+                  <path d="M220 178 V118 a40 40 0 0 1 80 0 V178" stroke-width="1.2" />
+                  <path d="M228 178 V120 a32 32 0 0 1 64 0 V178" stroke-width="1.8" />
+                  <path d="M190 178 h140 M190 184 h140" stroke-width="1.6" />
+                  <path d="M196 112 h-8 M324 112 h8" stroke-width="1.6" />
+                </g>
+                <g stroke="#b22a33" stroke-opacity=".5" stroke-width=".7">
+                  {Array.from({ length: 18 }, (_, i) => {
+                    const a = Math.PI + (i / 17) * Math.PI;
+                    return <path d={`M${260 + Math.cos(a) * 48} ${112 + Math.sin(a) * 48} L${260 + Math.cos(a) * 64} ${112 + Math.sin(a) * 64}`} />;
+                  })}
+                </g>
+                <path d="M236 178 V124 a24 24 0 0 1 48 0 V178 Z" fill="#f7d9c4" stroke="#b22a33" stroke-width="1.4" />
+                <!-- 10 grande -->
+                <text x="128" y="96" class="te-svg-10">10</text>
+                <!-- EURO -->
+                <text x="132" y="150" class="te-svg-euro">EURO</text>
+                <text x="132" y="167" class="te-svg-euro">ΕΥΡΩ</text>
+                <text x="132" y="184" class="te-svg-euro te-svg-euro-3">ЕВРО</text>
+                <!-- 10 esmeralda -->
+                <text x="20" y="184" class="te-svg-10e" fill="url(#teEmerald)">10</text>
+                <!-- banda holográfica -->
+                <rect x="334" y="10" width="22" height="180" rx="3" fill="url(#teHolo)" />
+                <g fill="#5c79a8" fill-opacity=".55">
+                  <rect x="339" y="26" width="12" height="18" rx="5" />
+                  <text x="345" y="86" text-anchor="middle" class="te-svg-holo">10</text>
+                  <circle cx="345" cy="112" r="6" />
+                  <path d="M339 140 h12 l-6 12 Z" />
+                  <rect x="339" y="164" width="12" height="14" rx="3" />
+                </g>
                 <!-- SPECIMEN (normas BCE para reproducciones digitales) -->
                 <text x="190" y="121" text-anchor="middle" transform="rotate(-20 190 100)" class="te-svg-specimen">SPECIMEN</text>
               </g>
-              <rect x=".75" y=".75" width="378.5" height="198.5" rx="8" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" />
+              <rect x=".75" y=".75" width="378.5" height="198.5" rx="6" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" />
             </svg>
             <span class="te-shine" data-te-shine></span>
           </div>
