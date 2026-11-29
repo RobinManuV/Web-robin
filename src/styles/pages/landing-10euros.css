@@ -177,62 +177,49 @@
   border-radius: 8px;
 }
 .page-te .te-svg-10,
-.page-te .te-svg-10e,
-.page-te .te-svg-euro,
-.page-te .te-svg-holo {
+.page-te .te-svg-10b,
+.page-te .te-svg-robin,
+.page-te .te-svg-eur {
   font-family: var(--font);
   font-weight: 800;
 }
 .page-te .te-svg-10 {
-  font-size: 86px;
-  letter-spacing: -2px;
-  fill: #c5232c;
-  stroke: #8f1820;
-  stroke-width: 1;
-}
-.page-te .te-svg-10e {
-  font-size: 50px;
-  letter-spacing: -1px;
-}
-.page-te .te-svg-euro {
-  font-size: 15px;
-  letter-spacing: 0.5px;
+  font-size: 92px;
+  letter-spacing: -3px;
   fill: #c5232c;
 }
-.page-te .te-svg-euro-3 {
-  fill-opacity: 0.35;
-}
-.page-te .te-svg-holo {
-  font-size: 13px;
-}
-.page-te .te-svg-sign {
-  font-family: 'Brush Script MT', 'Segoe Script', cursive;
-  font-style: italic;
-  font-size: 13px;
-  fill: #5a2a2a;
-  fill-opacity: 0.75;
-}
-.page-te .te-svg-tiny {
-  font-family: var(--font);
-  font-size: 6.4px;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  fill: #c5232c;
-  fill-opacity: 0.8;
-}
-/* SPECIMEN: normas del BCE (diagonal, Arial negrita, ≥75 % del largo del billete = 285 de 380,
-   letras ≥15 % del ancho = 30 de 200). A 60px: unos 313 de largo y 43 de alto. No quitar ni encoger. */
-.page-te .te-svg-specimen {
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: 700;
-  font-size: 60px;
-  letter-spacing: 0;
+.page-te .te-svg-10b {
+  font-size: 30px;
   fill: #fff;
   fill-opacity: 0.9;
-  stroke: #1f2a4d;
-  stroke-opacity: 0.55;
-  stroke-width: 1.4;
-  paint-order: stroke;
+}
+.page-te .te-svg-robin {
+  font-size: 40px;
+  letter-spacing: 3px;
+  fill: #2d3a64;
+}
+.page-te .te-svg-eur {
+  font-size: 20px;
+  fill: #a8262e;
+}
+.page-te .te-svg-small {
+  font-family: var(--font);
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  fill: #a8262e;
+}
+.page-te .te-svg-small-dark {
+  fill: #2d3a64;
+  fill-opacity: 0.7;
+  font-size: 7px;
+}
+.page-te .te-svg-serial {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  fill: #a8262e;
+  fill-opacity: 0.7;
 }
 /* brillo que cruza el billete */
 .page-te .te-shine {
