@@ -334,7 +334,7 @@ const billete = {
 </Base>
 
 <script>
-  // ---------- Billete ligado al scroll (animación corta) ----------
+  // ---------- Billete animado (corto) ----------
   //   0.00–0.38  el billete entra revoloteando desde arriba y se coloca en el centro
   //   0.30–0.82  aparecen los 4 highlights alrededor, uno detrás de otro
   //   0.82–1.00  brillo final y el botón late
@@ -385,9 +385,17 @@ const billete = {
       root.classList.toggle('is-done', p > 0.84);
     };
 
+    // Dos modos:
+    //  - scroll (escritorio): la animación sigue al scroll dentro de la escena fija.
+    //  - auto (móvil, o si la página no puede hacer scroll, p. ej. dentro de un visor): la escena mide lo que
+    //    mide su contenido y la animación se reproduce sola al entrar en pantalla. Sin huecos en blanco.
+    const isAuto = () =>
+      matchMedia('(max-width: 760px)').matches || document.documentElement.scrollHeight <= innerHeight + 40;
+    let mode = '';
     let target = 0;
     let cur = 0;
     let raf = 0;
+    let played = false;
     const readScroll = () => {
       const r = root.getBoundingClientRect();
       const top = parseFloat(getComputedStyle(sticky).top) || 0;
@@ -400,7 +408,8 @@ const billete = {
       apply(cur);
       raf = cur === target ? 0 : requestAnimationFrame(tick);
     };
-    const kick = () => {
+    const onScroll = () => {
+      if (mode !== 'scroll') return;
       readScroll();
       if (reduce.matches) {
         cur = target;
@@ -409,11 +418,45 @@ const billete = {
       }
       if (!raf) raf = requestAnimationFrame(tick);
     };
-    addEventListener('scroll', kick, { passive: true });
-    addEventListener('resize', kick);
-    readScroll();
-    cur = target;
-    apply(cur);
+    const play = () => {
+      if (played) return;
+      played = true;
+      if (reduce.matches) return apply(1);
+      const D = 2600;
+      const t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / D);
+        apply(k);
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    let io = null;
+    const setMode = () => {
+      const next = isAuto() ? 'auto' : 'scroll';
+      if (next === mode) return;
+      mode = next;
+      root.classList.toggle('is-auto', mode === 'auto');
+      if (io) io.disconnect();
+      if (mode === 'auto') {
+        if (played) return apply(1);
+        apply(0);
+        if ('IntersectionObserver' in window) {
+          io = new IntersectionObserver(([e]) => e.isIntersecting && play(), { threshold: 0.35 });
+          io.observe(root.querySelector('.te-stage'));
+        } else play();
+      } else {
+        readScroll();
+        cur = target;
+        apply(cur);
+      }
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', () => {
+      setMode();
+      onScroll();
+    });
+    setMode();
   }
 
   // ---------- Contador "7,38 €" al entrar en pantalla ----------

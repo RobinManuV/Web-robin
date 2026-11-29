@@ -588,9 +588,32 @@
   }
 }
 
+/* Modo automático (móvil o visor sin scroll): la escena no es fija y mide lo que su contenido */
+.page-te .te-scroll.is-auto {
+  height: auto;
+}
+.page-te .te-scroll.is-auto .te-sticky {
+  position: relative;
+  top: auto;
+  height: auto;
+  min-height: 0;
+  padding-bottom: clamp(28px, 5vw, 48px);
+}
+.page-te .te-scroll.is-auto .te-stage {
+  flex: none;
+}
+.page-te .te-scroll.is-auto .te-hint {
+  display: none;
+}
+
 @media (max-width: 760px) {
   .page-te .te-scroll {
-    height: 220vh;
+    height: auto;
+  }
+  .page-te .te-sticky {
+    position: relative;
+    top: auto;
+    height: auto;
   }
   .page-te .te-h1 {
     font-size: clamp(40px, 12.5vw, 58px);
