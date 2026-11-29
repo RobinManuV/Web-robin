@@ -29,8 +29,48 @@ const highlights = [
   { k: '171', unit: 'países', title: 'Ambiente internacional', text: 'Más de 129.000 estudiantes internacionales. Tu clase es el mundo.' },
 ];
 
-// Trama del billete: círculos concéntricos generados
-const rosetas = Array.from({ length: 14 }, (_, i) => 18 + i * 7);
+// ---- Billete: dibujo "de seguridad" generado (guilloché, microlíneas, grabado) ----
+const f1 = (n) => n.toFixed(1);
+// Roseta de guilloché (hipotrocoide): curva cerrada tipo espirógrafo
+const roseta = (cx, cy, R, r, d, scale = 1, steps = 900) => {
+  const pts = [];
+  const k = (R - r) / r;
+  const turns = r / gcd(R, r);
+  for (let i = 0; i <= steps; i++) {
+    const t = (i / steps) * Math.PI * 2 * turns;
+    const x = ((R - r) * Math.cos(t) + d * Math.cos(k * t)) * scale;
+    const y = ((R - r) * Math.sin(t) - d * Math.sin(k * t)) * scale;
+    pts.push(`${f1(cx + x)} ${f1(cy + y)}`);
+  }
+  return 'M' + pts.join('L') + 'Z';
+};
+function gcd(a, b) {
+  return b ? gcd(b, a % b) : a;
+}
+// Haz de microlíneas onduladas (bandas superior e inferior)
+const ondas = (y0, n, gap, amp, period, phase = 0) =>
+  Array.from({ length: n }, (_, j) => {
+    const y = y0 + j * gap;
+    const pts = [];
+    for (let x = 0; x <= 380; x += 4) pts.push(`${x} ${f1(y + Math.sin((x / period) * Math.PI * 2 + phase + j * 0.35) * amp)}`);
+    return 'M' + pts.join('L');
+  }).join('');
+// Rayos finos alrededor del sello €
+const rayos = (cx, cy, r1, r2, n) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2;
+    return `M${f1(cx + Math.cos(a) * r1)} ${f1(cy + Math.sin(a) * r1)}L${f1(cx + Math.cos(a) * r2)} ${f1(cy + Math.sin(a) * r2)}`;
+  }).join('');
+const billete = {
+  rosetaA: roseta(174, 100, 60, 21, 34, 0.78),
+  rosetaB: roseta(174, 100, 50, 13, 22, 0.78),
+  rosetaC: roseta(300, 96, 70, 23, 40, 0.95),
+  rosetaD: roseta(72, 70, 40, 9, 16, 0.9),
+  ondasArriba: ondas(13, 7, 2.2, 1.6, 22),
+  ondasAbajo: ondas(176, 7, 2.2, 1.6, 22, 1.4),
+  rayos: rayos(346, 36, 19, 25, 72),
+  micro: 'PROJECTROBIN·'.repeat(14),
+};
 ---
 
 <Base
@@ -66,60 +106,138 @@ const rosetas = Array.from({ length: 14 }, (_, i) => 18 + i * 7);
           <div class="te-bill" data-te-bill-in>
             <svg viewBox="0 0 380 200" class="te-bill-svg" role="img">
               <defs>
-                <linearGradient id="teBg" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#fbeee3" />
-                  <stop offset=".4" stop-color="#f7d6c0" />
-                  <stop offset=".72" stop-color="#ef8c7a" />
-                  <stop offset="1" stop-color="#e2626a" />
+                <linearGradient id="teBg" x1="0" y1="0" x2="1" y2="0.25">
+                  <stop offset="0" stop-color="#fbf0e6" />
+                  <stop offset=".35" stop-color="#f8dccb" />
+                  <stop offset=".7" stop-color="#f19a88" />
+                  <stop offset="1" stop-color="#e2666c" />
                 </linearGradient>
+                <radialGradient id="teVig" cx=".5" cy=".5" r=".75">
+                  <stop offset=".6" stop-color="#000" stop-opacity="0" />
+                  <stop offset="1" stop-color="#5a1a12" stop-opacity=".18" />
+                </radialGradient>
                 <radialGradient id="teGlow" cx="0.5" cy="0.5" r="0.5">
-                  <stop offset="0" stop-color="#ffd27a" />
+                  <stop offset="0" stop-color="#ffd27a" stop-opacity=".9" />
                   <stop offset="1" stop-color="#ffd27a" stop-opacity="0" />
                 </radialGradient>
-                <clipPath id="teClip"><rect x="0" y="0" width="380" height="200" rx="10" /></clipPath>
+                <linearGradient id="teInk" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#d22f37" />
+                  <stop offset="1" stop-color="#8f1820" />
+                </linearGradient>
+                <linearGradient id="teFoil" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f4f0e6" />
+                  <stop offset=".25" stop-color="#d7c7a0" />
+                  <stop offset=".45" stop-color="#bfe0dc" />
+                  <stop offset=".65" stop-color="#e2cdf0" />
+                  <stop offset=".85" stop-color="#f3d9a8" />
+                  <stop offset="1" stop-color="#cfd9e6" />
+                </linearGradient>
+                <pattern id="teHatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+                  <path d="M0 0 V2.4" stroke="#8f1820" stroke-width=".55" />
+                </pattern>
+                <pattern id="teHatchFine" width="1.8" height="1.8" patternUnits="userSpaceOnUse" patternTransform="rotate(90)">
+                  <path d="M0 0 V1.8" stroke="#8f1820" stroke-width=".35" />
+                </pattern>
+                <pattern id="teEngr" width="1.6" height="1.6" patternUnits="userSpaceOnUse">
+                  <path d="M0 .8 H1.6" stroke="#fff" stroke-opacity=".35" stroke-width=".45" />
+                </pattern>
+                <filter id="tePaper" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n" />
+                  <feColorMatrix in="n" type="saturate" values="0" />
+                  <feComponentTransfer><feFuncA type="table" tableValues="0 .09" /></feComponentTransfer>
+                  <feComposite in2="SourceGraphic" operator="in" />
+                </filter>
+                <clipPath id="teClip"><rect x="0" y="0" width="380" height="200" rx="9" /></clipPath>
+                <clipPath id="teOval"><ellipse cx="174" cy="96" rx="27" ry="33" /></clipPath>
               </defs>
               <g clip-path="url(#teClip)">
+                <!-- papel -->
                 <rect width="380" height="200" fill="url(#teBg)" />
-                <!-- marco con cenefa de ondas (canales) -->
-                <rect x="9" y="9" width="362" height="182" rx="6" fill="none" stroke="#c5383f" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 3" />
-                <g fill="none" stroke="#c5383f" stroke-opacity=".22" stroke-width=".9">
-                  <path d="M0 196 q 6 -5 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0" />
-                  <path d="M0 5 q 6 -5 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0" />
+                <rect width="380" height="200" fill="#fff" filter="url(#tePaper)" />
+                <!-- guilloché -->
+                <g fill="none" stroke-width=".45">
+                  <path d={billete.rosetaC} stroke="#b8333b" stroke-opacity=".28" />
+                  <path d={billete.rosetaA} stroke="#c94a3f" stroke-opacity=".38" />
+                  <path d={billete.rosetaB} stroke="#e08a3c" stroke-opacity=".45" />
+                  <path d={billete.rosetaD} stroke="#e08a3c" stroke-opacity=".32" />
                 </g>
-                <!-- trama fina -->
-                <g fill="none" stroke="#c5383f" stroke-opacity=".1" stroke-width=".6">
-                  {rosetas.map((r) => <circle cx="88" cy="92" r={r * 1.2} />)}
+                <!-- microlíneas -->
+                <g fill="none" stroke="#b8333b" stroke-opacity=".35" stroke-width=".35">
+                  <path d={billete.ondasArriba} />
+                  <path d={billete.ondasAbajo} />
                 </g>
-                <!-- 10 con brillo -->
-                <circle cx="82" cy="70" r="62" fill="url(#teGlow)" opacity=".75" />
-                <text x="22" y="98" class="te-svg-10">10</text>
-                <text x="26" y="118" class="te-svg-small">DIEZ · ROBIN</text>
-                <!-- fachadas holandesas (canal) -->
-                <g fill="#fbe3d6" fill-opacity=".35" stroke="#a8262e" stroke-width="1.6" stroke-linejoin="round">
-                  <path d="M196 172 V96 h8 v-10 h8 v-10 h8 v-12 h12 v12 h8 v10 h8 v10 h8 V172 Z" />
-                  <path d="M252 172 V84 l24 -26 l24 26 V172 Z" />
-                  <path d="M300 172 V92 q 0 -22 20 -26 q 20 4 20 26 V172 Z" />
+                <!-- marco grabado -->
+                <rect x="8" y="8" width="364" height="184" rx="6" fill="none" stroke="#8f1820" stroke-opacity=".45" stroke-width=".8" />
+                <rect x="10.5" y="10.5" width="359" height="179" rx="5" fill="none" stroke="#8f1820" stroke-opacity=".25" stroke-width=".5" stroke-dasharray="1 1.4" />
+                <g fill="none" stroke="#8f1820" stroke-opacity=".45" stroke-width=".7">
+                  <path d="M8 26 q 10 -2 12 -12 q 2 -6 6 -6" /><path d="M372 26 q -10 -2 -12 -12 q -2 -6 -6 -6" />
+                  <path d="M8 174 q 10 2 12 12 q 2 6 6 6" /><path d="M372 174 q -10 2 -12 12 q -2 6 -6 6" />
                 </g>
-                <g fill="#a8262e" fill-opacity=".55">
-                  {[0, 1, 2].map((r) => [0, 1].map((c) => <rect x={208 + c * 22} y={104 + r * 22} width="12" height="14" rx="1.5" />))}
-                  {[0, 1, 2].map((r) => [0, 1].map((c) => <rect x={262 + c * 18} y={96 + r * 24} width="10" height="15" rx="1.5" />))}
-                  {[0, 1, 2].map((r) => [0, 1].map((c) => <rect x={308 + c * 16} y={102 + r * 22} width="9" height="14" rx="4" />))}
+                <!-- 10 grabado -->
+                <circle cx="72" cy="70" r="58" fill="url(#teGlow)" />
+                <g class="te-svg-10">
+                  <text x="20" y="100" fill="url(#teInk)">10</text>
+                  <text x="20" y="100" fill="url(#teEngr)">10</text>
+                  <text x="20" y="100" fill="none" stroke="#5e0f14" stroke-width=".8" stroke-opacity=".6">10</text>
                 </g>
-                <path d="M190 178 h160" stroke="#a8262e" stroke-width="1.6" />
-                <path d="M190 184 q 8 -4 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0" fill="none" stroke="#a8262e" stroke-opacity=".6" stroke-width="1.2" />
-                <!-- el Robin asomado a la casa del medio -->
-                <circle cx="276" cy="74" r="13" fill="#fff6ef" stroke="#a8262e" stroke-width="1.4" />
-                <image href="/wp-content/uploads/2026/11/casa-robin/pajaro-1.webp" x="264" y="61" width="24" height="24" />
-                <!-- marca -->
-                <text x="24" y="166" class="te-svg-robin">ROBIN</text>
-                <text x="26" y="182" class="te-svg-small te-svg-small-dark">PROJECT ROBIN · ESTUDIA EN HOLANDA</text>
-                <text x="152" y="30" class="te-svg-serial">RB 0010 2027</text>
-                <!-- € en sello -->
-                <circle cx="344" cy="36" r="17" fill="#fff" fill-opacity=".85" stroke="#a8262e" stroke-width="1.4" />
-                <text x="344" y="43" text-anchor="middle" class="te-svg-eur">€</text>
-                <text x="350" y="186" text-anchor="end" class="te-svg-10b">10</text>
+                <text x="24" y="116" class="te-svg-small">DIEZ · TIEN</text>
+                <!-- medallón con el Robin (como una marca de agua) -->
+                <ellipse cx="174" cy="96" rx="33" ry="39" fill="none" stroke="#8f1820" stroke-opacity=".55" stroke-width=".7" />
+                <ellipse cx="174" cy="96" rx="30" ry="36" fill="none" stroke="#8f1820" stroke-opacity=".35" stroke-width=".5" stroke-dasharray="1 1" />
+                <ellipse cx="174" cy="96" rx="27" ry="33" fill="#fff7ef" fill-opacity=".75" />
+                <g clip-path="url(#teOval)">
+                  <ellipse cx="174" cy="96" rx="27" ry="33" fill="url(#teHatchFine)" opacity=".25" />
+                  <image href="/wp-content/uploads/2026/11/casa-robin/pajaro-1.webp" x="152" y="72" width="44" height="44" opacity=".92" />
+                </g>
+                <text x="174" y="146" text-anchor="middle" class="te-svg-tiny">STUDY · LIVE · GROW</text>
+                <!-- parche metálico -->
+                <g>
+                  <ellipse cx="226" cy="42" rx="15" ry="20" fill="url(#teFoil)" />
+                  <ellipse cx="226" cy="42" rx="15" ry="20" fill="url(#teEngr)" opacity=".8" />
+                  <ellipse cx="226" cy="42" rx="15" ry="20" fill="none" stroke="#9e8c66" stroke-width=".7" />
+                  <text x="226" y="47" text-anchor="middle" class="te-svg-foil">10</text>
+                </g>
+                <!-- casas de canal grabadas -->
+                <g stroke="#8f1820" stroke-width="1.1" stroke-linejoin="round">
+                  <path d="M236 170 V102 h6 v-8 h6 v-8 h6 v-10 h10 v10 h6 v8 h6 v8 h6 V170 Z" fill="#fde9dd" fill-opacity=".55" />
+                  <path d="M282 170 V90 l20 -24 l20 24 V170 Z" fill="#fde9dd" fill-opacity=".55" />
+                  <path d="M322 170 V98 q 0 -20 16 -24 q 16 4 16 24 V170 Z" fill="#fde9dd" fill-opacity=".55" />
+                </g>
+                <g opacity=".7">
+                  <path d="M236 170 V102 h6 v-8 h6 v-8 h6 v-10 h10 v10 h6 v8 h6 v8 h6 V170 Z" fill="url(#teHatch)" opacity=".35" />
+                  <path d="M302 66 l20 24 V170 h-20 Z" fill="url(#teHatch)" opacity=".55" />
+                  <path d="M338 74 q 16 4 16 24 V170 h-16 Z" fill="url(#teHatch)" opacity=".45" />
+                </g>
+                <g fill="#8f1820" fill-opacity=".7">
+                  {[0, 1, 2, 3].map((r) => [0, 1].map((c) => <rect x={244 + c * 16} y={102 + r * 16} width="9" height="11" rx="1" />))}
+                  {[0, 1, 2, 3].map((r) => [0, 1].map((c) => <rect x={289 + c * 15} y={96 + r * 17} width="8" height="11" rx="1" />))}
+                  {[0, 1, 2, 3].map((r) => [0, 1].map((c) => <rect x={328 + c * 13} y={100 + r * 16} width="7" height="11" rx="3.5" />))}
+                  <circle cx="302" cy="80" r="3" />
+                </g>
+                <g fill="none" stroke="#8f1820" stroke-width=".8">
+                  <path d="M228 172 H362" stroke-width="1.2" />
+                  <path d="M228 176 q 6 -2.5 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0" stroke-opacity=".55" />
+                  <path d="M232 180 q 6 -2.5 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0" stroke-opacity=".35" />
+                </g>
+                <!-- marca y microtexto -->
+                <g class="te-svg-robin">
+                  <text x="22" y="164" fill="#2d3a64">ROBIN</text>
+                  <text x="22" y="164" fill="url(#teEngr)">ROBIN</text>
+                </g>
+                <text x="22" y="172.5" class="te-svg-micro">{billete.micro}</text>
+                <text x="24" y="183" class="te-svg-small te-svg-small-dark">PROJECT ROBIN · ESTUDIA EN HOLANDA</text>
+                <!-- numeración -->
+                <text x="250" y="28" class="te-svg-serial">RB 0010 2027</text>
+                <text x="362" y="188.5" text-anchor="end" class="te-svg-serial te-svg-serial-dark">RB 0010 2027</text>
+                <!-- sello € -->
+                <path d={billete.rayos} stroke="#8f1820" stroke-opacity=".45" stroke-width=".5" />
+                <circle cx="346" cy="36" r="17" fill="#fff8f2" stroke="#8f1820" stroke-width="1.1" />
+                <circle cx="346" cy="36" r="14" fill="none" stroke="#8f1820" stroke-opacity=".4" stroke-width=".5" stroke-dasharray="1 1" />
+                <text x="346" y="43" text-anchor="middle" class="te-svg-eur">€</text>
+                <!-- sombreado de papel -->
+                <rect width="380" height="200" fill="url(#teVig)" />
               </g>
-              <rect x=".75" y=".75" width="378.5" height="198.5" rx="10" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" />
+              <rect x=".75" y=".75" width="378.5" height="198.5" rx="9" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" />
             </svg>
             <span class="te-shine" data-te-shine></span>
           </div>
