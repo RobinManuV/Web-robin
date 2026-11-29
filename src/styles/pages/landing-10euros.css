@@ -12,7 +12,7 @@
 .page-te .te-scroll {
   position: relative;
   height: 240vh; /* animación corta */
-  background: var(--navy);
+  background: #fff;
 }
 .page-te .te-sticky {
   position: sticky;
@@ -24,11 +24,11 @@
   gap: clamp(10px, 2vh, 22px);
   padding: clamp(16px, 3.4vh, 40px) var(--gutter) clamp(14px, 2.8vh, 30px);
   overflow: hidden;
-  color: var(--cream);
+  color: var(--navy);
   background:
-    radial-gradient(50% 55% at 50% 58%, rgba(232, 112, 95, 0.28), transparent 70%),
-    radial-gradient(80% 60% at 50% 120%, rgba(236, 179, 79, 0.18), transparent 70%),
-    var(--navy);
+    radial-gradient(45% 50% at 50% 58%, rgba(239, 154, 116, 0.18), transparent 70%),
+    radial-gradient(80% 60% at 50% 125%, rgba(236, 179, 79, 0.16), transparent 70%),
+    #fff;
 }
 
 .page-te .te-title {
@@ -44,23 +44,24 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: #cf4f3f;
 }
 .page-te .te-h1 {
   margin: 0;
   font-size: clamp(42px, 6.6vw, 98px);
   line-height: 0.95;
-  color: var(--cream);
+  color: var(--navy);
   text-wrap: balance;
 }
 .page-te .te-hl {
-  color: var(--accent);
+  color: #e2674f;
 }
 .page-te .te-sub {
   margin: 0;
   font-size: clamp(19px, 2vw, 28px);
   font-weight: 700;
-  color: #f4a08f;
+  color: var(--navy);
+  opacity: 0.75;
 }
 
 /* Escenario: billete en el centro, highlights a los lados */
@@ -113,9 +114,9 @@
   max-width: 300px;
   padding: 16px 18px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(4px);
+  background: #fff;
+  border: 1px solid rgba(45, 58, 100, 0.1);
+  box-shadow: 0 10px 30px rgba(45, 58, 100, 0.08);
   will-change: transform, opacity;
   transition: border-color 0.3s, background 0.3s;
 }
@@ -123,20 +124,19 @@
   opacity: 0;
 }
 .page-te .te-hl-card.is-on {
-  border-color: rgba(236, 179, 79, 0.55);
-  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(226, 103, 79, 0.45);
 }
 .page-te .te-hl-k {
   margin: 0;
   font-weight: 800;
   font-size: clamp(40px, 4.2vw, 62px);
   line-height: 0.9;
-  color: var(--accent);
+  color: #e2674f;
   text-transform: uppercase;
 }
 .page-te .te-hl-k span {
   font-size: 0.5em;
-  color: var(--cream);
+  color: var(--navy);
 }
 .page-te .te-hl-title {
   margin: 8px 0 2px;
@@ -164,61 +164,68 @@
   aspect-ratio: 380 / 200;
   border-radius: 12px;
   transform-style: preserve-3d;
+  border-radius: 8px;
   box-shadow:
-    0 30px 60px rgba(0, 0, 0, 0.35),
-    0 6px 14px rgba(0, 0, 0, 0.2);
+    0 30px 60px rgba(120, 50, 30, 0.25),
+    0 6px 14px rgba(120, 50, 30, 0.15);
   will-change: transform, opacity;
 }
 .page-te .te-bill-svg {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 12px;
+  border-radius: 8px;
 }
 .page-te .te-svg-10,
 .page-te .te-svg-10b,
-.page-te .te-svg-robin {
+.page-te .te-svg-10e {
   font-family: var(--font);
   font-weight: 800;
-  fill: #fff;
 }
 .page-te .te-svg-10 {
-  font-size: 64px;
+  font-size: 58px;
+  fill: #fff;
 }
 .page-te .te-svg-10b {
-  font-size: 44px;
-  fill-opacity: 0.85;
-}
-.page-te .te-svg-robin {
   font-size: 40px;
-  letter-spacing: 2px;
-  fill: #fff7ef;
+  fill: #fff;
+  fill-opacity: 0.9;
+}
+.page-te .te-svg-10e {
+  font-size: 40px;
 }
 .page-te .te-svg-small {
   font-family: var(--font);
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 800;
   letter-spacing: 1.5px;
   fill: #fff;
-  fill-opacity: 0.8;
+  fill-opacity: 0.9;
 }
-.page-te .te-svg-serial {
-  font-family: 'IBM Plex Mono', monospace;
+.page-te .te-svg-robin {
+  font-size: 7px;
   fill: #7a2620;
-  fill-opacity: 0.7;
+  fill-opacity: 0.6;
 }
-.page-te .te-svg-eur {
-  font-family: var(--font);
-  font-size: 17px;
-  font-weight: 800;
+/* SPECIMEN: normas del BCE (diagonal, Arial negrita, ≥75 % del largo del billete = 285 de 380,
+   letras ≥15 % del ancho = 30 de 200). A 60px: unos 313 de largo y 43 de alto. No quitar ni encoger. */
+.page-te .te-svg-specimen {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 60px;
+  letter-spacing: 0;
   fill: #fff;
+  fill-opacity: 0.88;
+  stroke: #9b2f22;
+  stroke-opacity: 0.25;
+  stroke-width: 1;
 }
 /* brillo que cruza el billete */
 .page-te .te-shine {
   --x: -60%;
   position: absolute;
   inset: 0;
-  border-radius: 12px;
+  border-radius: 8px;
   pointer-events: none;
   background: linear-gradient(
     105deg,
@@ -235,7 +242,7 @@
   width: 80%;
   height: 12%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), transparent);
+  background: radial-gradient(closest-side, rgba(45, 58, 100, 0.25), transparent);
   filter: blur(6px);
   transform: translateX(-50%);
 }
@@ -259,7 +266,7 @@
 .page-te .te-btn-main {
   font-size: 18px;
   padding-inline: 28px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 28px rgba(45, 58, 100, 0.2);
 }
 .page-te .te-scroll.is-done .te-btn-main {
   animation: te-pulse 2s ease-out infinite;
@@ -286,7 +293,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #f4a08f;
+  color: #cf4f3f;
   white-space: nowrap;
 }
 .page-te .te-hint svg {
@@ -301,7 +308,7 @@
 /* ---------- 2 · Haz cuentas ---------- */
 
 .page-te .te-math {
-  background: var(--accent);
+  background: #fff8ec;
   color: var(--navy);
   padding-block: clamp(60px, 8vw, 110px);
 }
@@ -410,8 +417,8 @@
 /* ---------- 3 · Reserva ---------- */
 
 .page-te .te-book {
-  background: var(--navy);
-  color: var(--cream);
+  background: #fff;
+  color: var(--navy);
   padding-block: clamp(64px, 8vw, 110px);
   scroll-margin-top: calc(var(--header-h) - 10px);
 }
@@ -468,18 +475,20 @@
   opacity: 0.8;
 }
 .page-te .te-book-alt a {
-  color: var(--accent);
+  color: #cf4f3f;
 }
 .page-te .te-book-card {
   grid-area: card;
   align-self: center;
   color: var(--navy);
+  border-radius: 22px;
+  box-shadow: 0 20px 60px rgba(45, 58, 100, 0.14);
 }
 
 /* ---------- 4 · Formulario ---------- */
 
 .page-te .te-final {
-  background: var(--cream);
+  background: #f7f8fb;
   padding-block: clamp(60px, 8vw, 100px) clamp(30px, 4vw, 50px);
   scroll-margin-top: calc(var(--header-h) - 10px);
 }
