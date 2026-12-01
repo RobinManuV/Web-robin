@@ -43,13 +43,14 @@ export const SITE = {
   loginUrl: 'https://project-robin.com/login', // portal del alumno
 };
 
-// Recomendador de carreras (app aparte en Netlify). Se incrusta en la home y en /destinos/,
-// y los colegios entran a su panel desde /colegios/. Si cambia de URL, se cambia solo aquí.
+// Recomendador de carreras (Robin Bachelor Matching Tool), servido en project-robin.com/rbmt/.
+// Se incrusta en la home y en /destinos/, y los colegios entran a su panel desde /colegios/.
+// Si cambia de URL, se cambia aquí y en las claves de src/i18n/*.json que la contienen.
 export const RECOMENDADOR = {
-  url: 'https://rbmt.netlify.app/',
-  adminUrl: 'https://rbmt.netlify.app/admin/',
+  url: 'https://project-robin.com/rbmt/',
+  adminUrl: 'https://project-robin.com/rbmt/admin/',
   // Solicitud de acceso para colegios (botón «Solicitar acceso» del carrusel de /colegios/)
-  colegiosUrl: 'https://rbmt.netlify.app/colegios/',
+  colegiosUrl: 'https://project-robin.com/rbmt/colegios/',
 };
 
 export const CONTACT = {

@@ -1,8 +1,8 @@
 ---
 import '../styles/components/recomendador.css';
 // Recomendador de carreras (Robin Airlines), incrustado con un iframe.
-// La app vive en su propio sitio de Netlify (RECOMENDADOR.url en src/data/site.js),
-// así sus llamadas a /api/match y /api/feedback no chocan con nuestra /api/ de reservas.
+// La app se publica aparte y se sirve en https://project-robin.com/rbmt/
+// (RECOMENDADOR.url en src/data/site.js).
 // El iframe se ajusta solo a la altura que le manda la app con postMessage:
 //   { type: 'rbmt:height', height: <px> }  → cambia la altura del iframe
 //   { type: 'rbmt:scrollTop' }             → sube la vista al inicio del bloque
