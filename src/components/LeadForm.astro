@@ -3,6 +3,7 @@ import '../styles/components/lead-form.css';
 import { ESPANA_PUBLICADA } from '../data/site.js';
 import GeoHide from './GeoHide.astro';
 import CursoField from './CursoField.astro';
+import SistemaCursoField from './SistemaCursoField.astro';
 // Formulario conectado a Netlify Forms.
 // Cada formulario lleva un campo oculto "tag" con el origen del lead
 // (general, pack-llegada, colegios, espana, holanda-maastricht…).
@@ -13,6 +14,10 @@ import CursoField from './CursoField.astro';
 //   (webinar: registro en el webinar para padres; al enviarse muestra el contenido del slot "done")
 //   (feria: contacto de alumnos que nos conocen en una feria/evento, con colegio y curso.
 //    Sus textos están ya en INGLÉS porque solo se usa en landings nativas en inglés, p. ej. /unitourlisboa/)
+//   (charla: alumnos que nos escuchan en una charla en un colegio con varios sistemas educativos. En INGLÉS.
+//    Pide sistema (IB / británico / portugués) y curso de ese sistema, y qué servicio le interesa.
+//    `colegio` es el nombre del colegio, que sale ya escrito. Se usa en /parkschooltalk/)
+//   colegio: valor por defecto del campo "School" (solo form="charla")
 //   tag:  etiqueta del origen (se puede sobrescribir con ?origen= en la URL)
 //   allowUrlTag: si true, usa ?origen= de la URL (página de contacto)
 //   servicio: valor preseleccionado del desplegable Servicio
@@ -25,6 +30,7 @@ const {
   submitLabel = 'Enviar',
   dark = false,
   curso = true,
+  colegio = '',
 } = Astro.props;
 const id = `${form}-${tag}`.replace(/[^a-z0-9-]/gi, '');
 const SERVICIOS = ['Asesoramiento Completo', 'Aeroespaciales Delft', 'Pack Llegada', 'Mentoría', ...(ESPANA_PUBLICADA ? ['Estudiar en España'] : []), 'Multicampus', 'Otro'];
@@ -139,6 +145,49 @@ const SERVICIOS = ['Asesoramiento Completo', 'Aeroespaciales Delft', 'Pack Llega
           legend="Which year are you in?"
           options={['Year 13 / IB DP2 / 12.º ano', 'Year 12 / IB DP1 / 11.º ano', 'Other']}
         />
+        <div class="field full">
+          <label for={`${id}-msg`}>Anything you'd like to ask us? <small>(optional)</small></label>
+          <textarea id={`${id}-msg`} name="mensaje" placeholder="What you'd like to study, where, your doubts…" />
+        </div>
+      </div>
+    )
+  }
+
+  {
+    form === 'charla' && (
+      <div class="form-grid">
+        <div class="field full">
+          <label for={`${id}-name`}>Full name <span class="req">*</span></label>
+          <input id={`${id}-name`} name="nombre" placeholder="Your name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for={`${id}-email`}>Email <span class="req">*</span></label>
+          <input id={`${id}-email`} type="email" name="email" placeholder="you@email.com" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for={`${id}-tel`}>Phone <span class="req">*</span></label>
+          <input id={`${id}-tel`} type="tel" name="telefono" placeholder="+351 …" autocomplete="tel" required />
+        </div>
+        <div class="field full">
+          <label for={`${id}-col`}>School <span class="req">*</span></label>
+          <input id={`${id}-col`} name="colegio" value={colegio} placeholder="Name of your school" autocomplete="organization" required />
+        </div>
+        <SistemaCursoField id={`${id}-sistema`} dark={dark} />
+        <fieldset class:list={['curso-field', 'full', { dark }]}>
+          <legend>What are you interested in? <small>(optional)</small></legend>
+          <div class="curso-options">
+            {[
+              ['Asesoramiento Completo', 'Complete Pack'],
+              ['Pack Llegada', 'Arrival Pack'],
+              ['Otro', 'Not sure yet'],
+            ].map(([value, label]) => (
+              <label>
+                <input type="radio" name="servicio" value={value} />
+                <span>{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
         <div class="field full">
           <label for={`${id}-msg`}>Anything you'd like to ask us? <small>(optional)</small></label>
           <textarea id={`${id}-msg`} name="mensaje" placeholder="What you'd like to study, where, your doubts…" />

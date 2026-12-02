@@ -26,6 +26,7 @@ const DICT_DIR = 'src/i18n';
 const NATIVE = {
   '/vaparaaholanda/': 'pt', // portugués de Portugal
   '/unitourlisboa/': 'en', // inglés (feria Unitour Lisboa)
+  '/parkschooltalk/': 'en', // inglés (charla en PaRK International School, Lisboa)
 };
 
 const readJson = (f, fallback) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : fallback);

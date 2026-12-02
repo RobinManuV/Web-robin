@@ -1,0 +1,142 @@
+---
+// Pregunta obligatoria "sistema educativo + curso" en dos pasos (textos en INGLÉS: solo se usa en landings nativas
+// en inglés para colegios con varios sistemas, p. ej. /parkschooltalk/).
+// 1) El alumno elige su sistema (campo `educacion`) → 2) aparecen solo los cursos de ese sistema (campo `curso`).
+// Los cursos de los demás sistemas se ocultan y se desactivan, así solo se envía un valor de `curso`.
+// Sin JavaScript se ven todos los cursos agrupados por sistema y el formulario sigue funcionando.
+import '../styles/components/curso-field.css';
+
+const { id = 'sistema', dark = false } = Astro.props;
+
+// value: lo que llega a Notion/CRM · cursos: [valor que se guarda, etiqueta visible]
+const SISTEMAS = [
+  {
+    key: 'ib',
+    value: 'IB',
+    label: 'IB',
+    cursos: [
+      ['IB DP2 (Grade 12)', 'DP2 · Grade 12'],
+      ['IB DP1 (Grade 11)', 'DP1 · Grade 11'],
+      ['IB MYP5 (Grade 10)', 'MYP5 · Grade 10'],
+    ],
+  },
+  {
+    key: 'uk',
+    value: 'British (Cambridge)',
+    label: 'British',
+    cursos: [
+      ['Year 13 (A Levels)', 'Year 13 · A Levels'],
+      ['Year 12 (AS Levels)', 'Year 12 · AS Levels'],
+      ['Year 11 (IGCSE)', 'Year 11 · IGCSE'],
+    ],
+  },
+  {
+    key: 'pt',
+    value: 'Portuguese',
+    label: 'Portuguese',
+    cursos: [
+      ['12.º ano', '12.º ano'],
+      ['11.º ano', '11.º ano'],
+      ['10.º ano', '10.º ano'],
+    ],
+  },
+];
+---
+
+<div class:list={['sistema-curso', 'full', { dark }]} data-sistema-curso>
+  <fieldset class:list={['curso-field', { dark }]}>
+    <legend>Which system are you in? <span class="req">*</span></legend>
+    <div class="curso-options">
+      {
+        SISTEMAS.map((s, i) => (
+          <label>
+            <input type="radio" name="educacion" value={s.value} data-sistema={s.key} required={i === 0} id={i === 0 ? id : undefined} />
+            <span>{s.label}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <fieldset class:list={['curso-field', 'sc-years', { dark }]}>
+    <legend>Which year are you in? <span class="req">*</span></legend>
+    <p class="sc-hint" data-sc-hint hidden>Choose your system first.</p>
+    {
+      SISTEMAS.map((s) => (
+        <div class="curso-options sc-group" data-group={s.key}>
+          <span class="sc-group-name">{s.label}</span>
+          {s.cursos.map(([value, label], i) => (
+            <label>
+              <input type="radio" name="curso" value={value} required={i === 0} />
+              <span>{label}</span>
+            </label>
+          ))}
+          <label>
+            <input type="radio" name="curso" value={`${s.label}: other year`} />
+            <span>Other</span>
+          </label>
+        </div>
+      ))
+    }
+  </fieldset>
+</div>
+
+<style>
+  .sistema-curso {
+    display: grid;
+    gap: 16px;
+  }
+  .sc-group {
+    align-items: center;
+  }
+  .sc-group[hidden] {
+    display: none;
+  }
+  .sc-group + .sc-group {
+    margin-top: 10px;
+  }
+  .sc-group-name {
+    width: 100%;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.7;
+  }
+  /* Con JavaScript: solo se ve el grupo del sistema elegido, sin el rótulo */
+  .sistema-curso.js .sc-group-name {
+    display: none;
+  }
+  .sistema-curso.js .sc-group + .sc-group {
+    margin-top: 0;
+  }
+  .sc-hint {
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.75;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sistema-curso]').forEach((box) => {
+    box.classList.add('js');
+    const hint = box.querySelector<HTMLElement>('[data-sc-hint]');
+    const groups = [...box.querySelectorAll<HTMLElement>('[data-group]')];
+    const sync = () => {
+      const chosen = box.querySelector<HTMLInputElement>('input[name="educacion"]:checked')?.dataset.sistema;
+      if (hint) hint.hidden = Boolean(chosen);
+      groups.forEach((g) => {
+        const on = g.dataset.group === chosen;
+        g.hidden = !on;
+        g.querySelectorAll<HTMLInputElement>('input').forEach((input) => {
+          input.disabled = !on;
+          if (!on) input.checked = false;
+        });
+      });
+    };
+    box.querySelectorAll('input[name="educacion"]').forEach((r) => r.addEventListener('change', sync));
+    // Al enviar con éxito el formulario se resetea: volver al estado inicial
+    box.closest('form')?.addEventListener('reset', () => setTimeout(sync));
+    sync();
+  });
+</script>

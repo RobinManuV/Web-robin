@@ -48,6 +48,7 @@ export default async (req) => {
       phone: clean(d.telefono || d.phone, 40),
       servicio: clean(d.servicio, 80),
       curso: clean(d.curso, 60),
+      educacion: clean(d.educacion, 60),
       cargo: clean(d.cargo, 120),
       colegio: clean(d.colegio, 160),
       message: clean(d.mensaje || d.message, 3000),

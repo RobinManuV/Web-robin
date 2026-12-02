@@ -1,0 +1,191 @@
+---
+import '../styles/pages/landing-unitour.css';
+import '../styles/pages/landing-park.css';
+// Landing de la charla en PaRK International School (Lisboa): la abren los alumnos desde el QR de la charla.
+// Reutiliza el diseño de /unitourlisboa/ (clases .ut-*) y añade los dos packs (clases .pk-*).
+// NO se enlaza desde ninguna parte de la web, no sale en el sitemap, está en robots.txt y lleva noindex.
+//
+// IDIOMA: el texto de esta página ya está escrito en INGLÉS. Lo compartido (cabecera, pie, banner de cookies,
+// casilla de privacidad) lo traduce scripts/i18n.mjs con el diccionario en (ver NATIVE en ese script).
+//
+// UN SOLO FORMULARIO (form="charla" en LeadForm.astro): nombre, email, teléfono, colegio (ya rellenado),
+// sistema educativo (IB / británico / portugués) + curso de ese sistema, servicio que le interesa y una pregunta
+// opcional. La etiqueta TAG contiene "portugal", así que los leads llegan como PORTUGAL a Notion y al CRM.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { CONTACT } from '../data/site.js';
+
+const TAG = 'parkschooltalk-portugal';
+const COLEGIO = 'PaRK International School';
+
+const cifras = [
+  { value: '150+', label: 'Students supported' },
+  { value: '30+', label: 'Universities in Europe' },
+  { value: '2,000+', label: 'Programmes available' },
+  { value: '99%', label: 'Students admitted', nota: true },
+];
+
+const packs = [
+  {
+    servicio: 'Asesoramiento Completo',
+    name: 'Complete Pack',
+    popular: true,
+    img: '/wp-content/uploads/2026/06/RobinGraduated.webp',
+    tagline: 'From your first doubt to your first class.',
+    forWho: 'You want to study abroad, but don’t know where to start.',
+    items: [
+      { icon: 'compass', text: 'A shortlist of degrees and universities that fit your grades, interests and budget.' },
+      { icon: 'doc', text: 'Your application, done with you: motivation letter, documents and deadlines, checked before sending.' },
+      { icon: 'home', text: 'Guaranteed housing: at least one secured accommodation option from the start.' },
+      { icon: 'coin', text: 'Paperwork and student grants explained: what to apply for, when and how.' },
+      { icon: 'people', text: 'We stay with you after you arrive. We don’t disappear once you’re admitted.' },
+    ],
+  },
+  {
+    servicio: 'Pack Llegada',
+    name: 'Arrival Pack',
+    img: '/wp-content/uploads/2026/06/RobinHouse.webp',
+    tagline: 'Already got your place? Land with everything sorted.',
+    forWho: 'You already have an offer and need a home and your paperwork.',
+    items: [
+      { icon: 'home', text: 'Guaranteed housing: at least one secured accommodation option, and help avoiding the usual scams.' },
+      { icon: 'doc', text: 'Registration and BSN (your Dutch ID number), plus your visa if you need one.' },
+      { icon: 'compass', text: 'Your new city from the inside: neighbourhoods, bikes, transport and student associations.' },
+    ],
+  },
+];
+---
+
+<Base
+  pageClass="page-ut page-pk"
+  title="PaRK IS talk: study abroad with Project Robin"
+  description="Heard Project Robin at PaRK International School? Leave your details and we’ll get back to you with honest answers about studying abroad: universities, costs, deadlines and housing."
+  noindex
+>
+  <!-- HERO + FORMULARIO -->
+  <section class="ut-hero">
+    <div class="ut-hero-inner">
+      <div class="ut-hero-text">
+        <p class="ut-pill">PaRK IS talk · Project Robin</p>
+        <h1 class="ut-title">Thanks for listening. <span class="ut-hl">Let’s keep talking.</span></h1>
+        <p class="ut-lead">
+          Leave your details and we’ll get back to you within 24 working hours. Honest answers about studying abroad:
+          universities, costs, deadlines and housing.
+        </p>
+        <ul class="ut-checks" aria-label="What you get">
+          <li>Free first consultation</li>
+          <li>A shortlist that fits your profile</li>
+          <li>Guaranteed housing option</li>
+        </ul>
+      </div>
+
+      <div class="ut-card" id="contact">
+        <h2 class="ut-card-title">Get your free consultation</h2>
+        <p class="ut-card-sub">Takes less than a minute.</p>
+        <LeadForm form="charla" tag={TAG} colegio={COLEGIO} submitLabel="Send my details" />
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIÉNES SOMOS -->
+  <section class="ut-why">
+    <div class="ut-wrap">
+      <p class="ut-eyebrow">Who we are</p>
+      <h2 class="ut-h2">Your big brother for studying abroad</h2>
+      <p class="pk-about">
+        We studied abroad ourselves, in the Netherlands. We arrived a bit lost: no room booked and nobody to ask.
+        Project Robin is the guide we wish we’d had. We choose with you, handle the paperwork and make sure you
+        have somewhere to live, from your first question until you’re there.
+      </p>
+
+      <dl class="ut-stats">
+        {
+          cifras.map((c) => (
+            <div>
+              <dt>{c.label}</dt>
+              <dd>
+                {c.value}
+                {c.nota && <sup>*</sup>}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="ut-stats-foot">*Admission rate excludes the TU Delft Aerospace Engineering preparation course.</p>
+    </div>
+  </section>
+
+  <!-- PACKS -->
+  <section class="pk-packs-wrap">
+    <div class="ut-wrap">
+      <p class="ut-eyebrow">How we can help</p>
+      <h2 class="ut-h2">Two ways to work with Robin</h2>
+      <div class="pk-packs">
+        {
+          packs.map((p) => (
+            <article class:list={['pk-pack', { 'is-popular': p.popular }]}>
+              {p.popular && <p class="pk-badge">Most popular</p>}
+              <div class="pk-pack-head">
+                <span class="pk-art" aria-hidden="true">
+                  <img src={p.img} alt="" width="120" height="120" loading="lazy" />
+                </span>
+                <div>
+                  <h3>{p.name}</h3>
+                  <p class="pk-tagline">{p.tagline}</p>
+                </div>
+              </div>
+              <ul class="pk-items">
+                {p.items.map((it) => (
+                  <li>
+                    <span class="pk-icon" aria-hidden="true">
+                      <Icon name={it.icon} size={20} />
+                    </span>
+                    <span>{it.text}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="pk-for">
+                <strong>It’s for you if:</strong> {p.forWho}
+              </p>
+              <a class="btn pk-btn" href="#contact" data-pick={p.servicio}>
+                I’m interested
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO DIRECTO -->
+  <section class="ut-contact">
+    <div class="ut-wrap ut-contact-inner">
+      <div>
+        <h2 class="ut-h2 ut-h2--left">Rather talk right now?</h2>
+        <p>Write or call us. Real people answer.</p>
+      </div>
+      <ul class="ut-contact-list">
+        <li>
+          <span>Email</span>
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        </li>
+        <li>
+          <span>Phone</span>
+          <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a>
+        </li>
+      </ul>
+      <a class="btn ut-btn" href="#contact">Fill in the form</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // "I'm interested" en un pack: marca ese pack en el formulario antes de subir hasta él
+  document.querySelectorAll<HTMLAnchorElement>('.page-pk [data-pick]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const radio = document.querySelector<HTMLInputElement>(`.page-pk input[name="servicio"][value="${a.dataset.pick}"]`);
+      if (radio) radio.checked = true;
+    });
+  });
+</script>

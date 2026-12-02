@@ -1,0 +1,139 @@
+/* Landing de la charla en PaRK International School — se apoya en landing-unitour.css (.page-ut .ut-*)
+   y añade lo propio dentro de .page-pk: el texto de "Who we are" y las dos tarjetas de packs. */
+
+.page-pk .pk-about {
+  max-width: 760px;
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: clamp(17px, 1.5vw, 19px);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+/* ---------- Packs ---------- */
+.page-pk .pk-packs-wrap {
+  padding-block: clamp(52px, 7vw, 96px);
+}
+.page-pk .pk-packs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: clamp(56px, 6vw, 80px);
+  align-items: stretch;
+}
+.page-pk .pk-pack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(24px, 3vw, 36px);
+  border: 2px solid var(--navy);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+}
+.page-pk .pk-pack.is-popular {
+  background: var(--navy);
+  color: var(--cream-text);
+  box-shadow: 0 24px 60px rgba(45, 58, 100, 0.22);
+}
+.page-pk .pk-badge {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  translate: -50% 0;
+  background: var(--accent);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.page-pk .pk-pack-head {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.page-pk .pk-art {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--sky);
+  display: grid;
+  place-items: center;
+}
+.page-pk .is-popular .pk-art {
+  background: var(--cream-text);
+}
+.page-pk .pk-art img {
+  width: 72%;
+}
+.page-pk .pk-pack h3 {
+  font-family: var(--font-din);
+  font-size: clamp(28px, 2.8vw, 36px);
+  text-transform: uppercase;
+  line-height: 1;
+}
+.page-pk .is-popular h3 {
+  color: var(--accent);
+}
+.page-pk .pk-tagline {
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.page-pk .pk-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  flex: 1;
+}
+.page-pk .pk-items li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: start;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.page-pk .pk-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--peach);
+  color: var(--navy);
+}
+.page-pk .is-popular .pk-icon {
+  background: var(--accent);
+}
+.page-pk .pk-for {
+  font-size: 15px;
+  font-weight: 400;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--cream-2);
+}
+.page-pk .is-popular .pk-for {
+  background: rgba(254, 251, 229, 0.1);
+}
+.page-pk .pk-btn {
+  align-self: flex-start;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .page-pk .pk-packs {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+}
