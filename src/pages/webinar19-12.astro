@@ -1,12 +1,13 @@
 ---
 import '../styles/pages/landing-webinar.css';
-// Landing del webinar para padres (sábado 21 de noviembre, 12:00 hora de Madrid).
+// Landing del webinar para padres (sábado 19 de diciembre, 11:00 hora de Madrid). Decorada de Navidad.
+// Antes era /webinar21-11/ (21 de noviembre).
 // NO se enlaza desde ninguna parte de la web, no sale en el sitemap, está en robots.txt y lleva noindex.
 // Solo existe en español (ver SOLO_ES en src/i18n/config.mjs).
 //
 // Tiene UN solo formulario: el registro en el webinar (campos: nombre, teléfono, email, curso y una pregunta
 // opcional). Al enviarlo, la propia página muestra el botón del grupo de WhatsApp y, además, el servidor manda
-// un correo con la fecha y el mismo enlace (netlify/lib/webinar.mjs). Los leads llegan con la etiqueta "webinar-padres".
+// un correo con la fecha y el mismo enlace (netlify/lib/webinar.mjs). Los leads llegan con la etiqueta "webinar-19-12".
 //
 // Fecha, hora y enlace del grupo: src/data/webinar.mjs. La cuenta atrás es real y se oculta sola al llegar la hora.
 import Base from '../layouts/Base.astro';
@@ -15,7 +16,7 @@ import LeadForm from '../components/LeadForm.astro';
 import { WEBINAR } from '../data/webinar.mjs';
 import { CIFRAS, CIFRAS_NOTA } from '../data/site.js';
 
-const TAG = 'webinar-padres';
+const TAG = 'webinar-19-12';
 
 const temario = [
   { icon: 'cap', title: 'Universidades y grados', text: 'Qué se puede estudiar, dónde y cómo comparar las más de 30 universidades y los más de 2000 programas.' },
@@ -75,6 +76,7 @@ const faqs = [
   title="Webinar para padres: estudiar en Holanda con tranquilidad | Project Robin"
   description="Webinar en directo para padres con los fundadores de Project Robin: todo lo que necesitas saber para que tu hijo o hija estudie en Holanda, con opción a alojamiento asegurado."
   noindex
+  footerLogo={{ src: '/fotos/navidad/logo-robin-navidad.webp', width: 300, height: 273 }}
 >
   <!-- BARRA SUPERIOR -->
   <div class="wb-top" data-wb-top>
@@ -88,6 +90,9 @@ const faqs = [
 
   <!-- HERO + FORMULARIO -->
   <section class="wb-hero">
+    <!-- Navidad: luces y nieve (decoración, sin contenido) -->
+    <div class="xm-lights" aria-hidden="true"></div>
+    <div class="xm-snow" aria-hidden="true"></div>
     <div class="wb-hero-inner">
       <div class="wb-hero-text">
         <p class="wb-pill">Webinar gratuito · En directo · Para padres y madres</p>
@@ -102,9 +107,9 @@ const faqs = [
 
         <div class="wb-when">
           <div class="wb-date" aria-label={`${WEBINAR.fechaTexto}, ${WEBINAR.hora} ${WEBINAR.zona}`}>
-            <span class="wb-date-dow">Sábado</span>
-            <b>21</b>
-            <span class="wb-date-mon">Noviembre</span>
+            <span class="wb-date-dow">{WEBINAR.diaSemana}</span>
+            <b>{WEBINAR.dia}</b>
+            <span class="wb-date-mon">{WEBINAR.mes}</span>
           </div>
           <div class="wb-when-text">
             <p class="wb-when-time">{WEBINAR.hora}<small> · {WEBINAR.zona}</small></p>
@@ -119,6 +124,7 @@ const faqs = [
       </div>
 
       <div class="wb-card" id="registro">
+        <img class="xm-card-bird" src="/fotos/navidad/robin-saluda-gorro.webp" alt="" width="420" height="469" />
         <p class="wb-card-kicker">Plaza gratuita</p>
         <h2 class="title">Regístrate en el webinar</h2>
         <p class="wb-card-sub">Rellena tus datos y te damos acceso al grupo de WhatsApp donde enviamos el enlace.</p>
@@ -182,6 +188,7 @@ const faqs = [
 
   <!-- POR QUÉ REGISTRARSE -->
   <section class="wb-why">
+    <div class="xm-tinsel xm-tinsel--gold" aria-hidden="true"></div>
     <div class="wb-wrap">
       <p class="eyebrow wb-eyebrow wb-eyebrow--light">Por qué registrarte</p>
       <h2 class="display-md wb-title wb-title--light">Registrarte hoy tiene ventajas</h2>
@@ -244,7 +251,9 @@ const faqs = [
 
   <!-- CIERRE -->
   <section class="wb-final">
+    <div class="xm-tinsel xm-tinsel--red" aria-hidden="true"></div>
     <div class="wb-wrap wb-wrap--narrow">
+      <img class="xm-final-bird" src="/fotos/navidad/robin-tulipan-gorro.webp" alt="" width="420" height="485" />
       <h2 class="display-md">Tu hijo sueña con Holanda. Tú, con tener claro cómo hacerlo.</h2>
       <p class="lead">{WEBINAR.fechaTexto} · {WEBINAR.hora} ({WEBINAR.zona})</p>
       <a class="btn wb-btn-big wb-pulse" href="#registro">Reservar mi plaza en el webinar</a>

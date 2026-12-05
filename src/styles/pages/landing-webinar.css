@@ -581,6 +581,130 @@
 }
 
 /* Cuando el registro está hecho, la tarjeta solo muestra la confirmación */
-.page-wb .wb-card:has(.lead-form.is-done) > :not(.lead-form) {
+.page-wb .wb-card:has(.lead-form.is-done) > :not(.lead-form):not(.xm-card-bird) {
   display: none;
+}
+
+/* =====================================================================
+   NAVIDAD (webinar del 19 de diciembre): luces, nieve, espumillón y
+   los Robin con gorro de Papá Noel. Para quitarlo, borra este bloque y
+   los elementos .xm-* de src/pages/webinar19-12.astro.
+   ===================================================================== */
+.page-wb .wb-hero,
+.page-wb .wb-why,
+.page-wb .wb-final {
+  position: relative;
+}
+.page-wb .wb-hero-inner,
+.page-wb .wb-why > .wb-wrap,
+.page-wb .wb-final > .wb-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Tira de luces colgando arriba del hero */
+.page-wb .xm-lights {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 64px;
+  background: url('/fotos/navidad/luces.svg') left top / 240px 64px repeat-x;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Nieve suave sobre la foto del hero */
+.page-wb .xm-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.75;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 80px 120px, #fff 50%, transparent 51%),
+    radial-gradient(4px 4px at 150px 60px, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
+    radial-gradient(2px 2px at 210px 180px, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 260px 20px, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(2px 2px at 120px 220px, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 40px 250px, rgba(255, 255, 255, 0.8) 50%, transparent 51%);
+  background-size: 300px 280px;
+  animation: xm-snow 16s linear infinite;
+}
+@keyframes xm-snow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 60px 280px;
+  }
+}
+
+/* Espumillón colgando en el borde de arriba de las cajas azules */
+.page-wb .xm-tinsel {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 64px;
+  background-repeat: repeat-x;
+  background-position: center top;
+  background-size: 280px 64px;
+  pointer-events: none;
+  z-index: 2;
+}
+.page-wb .xm-tinsel--gold {
+  background-image: url('/fotos/navidad/espumillon-oro.svg');
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.page-wb .xm-tinsel--red {
+  background-image: url('/fotos/navidad/espumillon-rojo.svg');
+}
+.page-wb .wb-why,
+.page-wb .wb-final {
+  padding-top: clamp(84px, 9vw, 120px);
+}
+
+/* Robin con gorro patinando sobre la tarjeta del formulario */
+.page-wb .wb-card {
+  position: relative;
+  margin-top: 96px;
+}
+.page-wb .xm-card-bird {
+  position: absolute;
+  right: 28px;
+  bottom: calc(100% - 4px);
+  width: 120px;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Robin del tulipán en el cierre */
+.page-wb .xm-final-bird {
+  width: 130px;
+  height: auto;
+  margin-bottom: -6px;
+}
+
+@media (max-width: 980px) {
+  .page-wb .wb-card {
+    margin-top: 110px;
+  }
+}
+@media (max-width: 700px) {
+  /* que las luces no tapen la etiqueta de arriba del hero */
+  .page-wb .wb-hero-inner {
+    padding-top: 78px;
+  }
+}
+@media (max-width: 560px) {
+  .page-wb .xm-card-bird {
+    width: 104px;
+    right: 18px;
+  }
+  .page-wb .xm-final-bird {
+    width: 110px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-wb .xm-snow {
+    animation: none;
+  }
 }

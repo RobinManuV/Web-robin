@@ -19,6 +19,7 @@ const {
   headerVariant = 'light',
   pageClass = '', // clase del <main> que da ámbito a la hoja de estilos de cada página
   minimal = false, // landing "sin salida": cabecera plegada (solo logo) y, en vez del pie, una línea legal mínima
+  footerLogo = null, // opcional: otro logo en el pie ({ src, width, height }), p. ej. el navideño de /webinar19-12/
 } = Astro.props;
 
 const canonical = new URL(canonicalPath || Astro.url.pathname, SITE.url).href;
@@ -178,7 +179,7 @@ const schemas = [organization, website, ...(Array.isArray(schema) ? schema : [sc
     <main id="contenido" class={pageClass || undefined}>
       <slot />
     </main>
-    {minimal ? <LegalMini /> : <Footer />}
+    {minimal ? <LegalMini /> : <Footer logo={footerLogo} />}
     <CookieBanner />
     <script>
       // Medición propia para el panel "Web" del gestor (solo con cookies de analítica aceptadas)

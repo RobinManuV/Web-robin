@@ -3,6 +3,9 @@ import '../styles/components/footer.css';
 import { FOOTER, CONTACT, SITE } from '../data/site.js';
 const columns = FOOTER.columns;
 const year = new Date().getFullYear();
+// `logo` (opcional): { src, width, height } para cambiar el logo del pie en una página concreta
+const { logo = null } = Astro.props;
+const brandLogo = logo ?? { src: '/wp-content/uploads/2026/04/Copy-of-Logo-en-blanco-con-fondo-transparente-768x626.png', width: 300, height: 245 };
 const path = Astro.url.pathname;
 const LANZADERA_URL = 'https://es.linkedin.com/posts/project-robin_nuestra-historia-con-lanzadera-comenz%C3%B3-hace-activity-7503725937792860160-93dX';
 ---
@@ -11,7 +14,7 @@ const LANZADERA_URL = 'https://es.linkedin.com/posts/project-robin_nuestra-histo
   <div class="inner" style={`--cols:${columns.length}`}>
     <div class="brand">
       <a href="/" aria-label="Project Robin, inicio">
-        <img src="/wp-content/uploads/2026/04/Copy-of-Logo-en-blanco-con-fondo-transparente-768x626.png" alt="Project Robin" width="300" height="245" />
+        <img src={brandLogo.src} alt="Project Robin" width={brandLogo.width} height={brandLogo.height} />
       </a>
       <p class="tagline">{FOOTER.tagline}</p>
       <p class="subtitle">{FOOTER.subtitle}</p>
