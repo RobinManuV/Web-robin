@@ -14,5 +14,5 @@ export const WEBINAR = {
   // El enlace de la emisión se manda por el grupo el día antes
   diaEnlace: 'viernes 18 de diciembre',
   // Grupo de WhatsApp (enlace de invitación sin parámetros de seguimiento)
-  whatsapp: 'https://chat.whatsapp.com/KuMAsBfBlLJHAvWgX5j9dE',
+  whatsapp: 'https://chat.whatsapp.com/JRDThDzZXDx5mYsOctbqaP',
 };
