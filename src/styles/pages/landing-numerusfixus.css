@@ -1,0 +1,735 @@
+/* Landing "Numerus Fixus" (/numerusfixus/) — todo va dentro de .page-nf (clase del <main>).
+   Parte de la landing "Teléfono rojo": misma escena con scroll, con un despertador en vez del teléfono. */
+
+.page-nf {
+  --nf-red: #b3242a;
+  --nf-red-dark: #7d1418;
+  --nf-bg: var(--peach);
+  overflow-x: clip;
+}
+
+/* ---------- 1 · Escena del despertador ---------- */
+
+.page-nf .nf-scroll {
+  position: relative;
+  height: 330vh; /* más corta que en /telefonorojo/ para llegar antes al formulario */
+  background: var(--nf-bg);
+}
+.page-nf .nf-sticky {
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100svh - var(--header-h));
+  overflow: hidden;
+  display: grid;
+  padding: 0 var(--gutter);
+}
+/* fondo: un punto de luz cálido detrás del despertador */
+.page-nf .nf-sticky::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 55% at 50% 58%, rgba(255, 255, 255, 0.75), transparent 70%),
+    radial-gradient(40% 35% at 50% 62%, rgba(236, 179, 79, 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.page-nf .nf-title {
+  position: absolute;
+  inset: clamp(18px, 4vh, 44px) var(--gutter) auto;
+  z-index: 3;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: clamp(10px, 1.6vh, 18px);
+  will-change: transform, opacity;
+}
+.page-nf .nf-h1 {
+  margin: 0;
+  max-width: 22ch;
+  font-size: clamp(34px, 4.4vw, 64px);
+  text-wrap: balance;
+}
+.page-nf .nf-hl {
+  color: var(--nf-red);
+}
+.page-nf .nf-sub {
+  margin: 0;
+  max-width: 46ch;
+  text-wrap: balance;
+}
+
+/* Rejilla final: el calendario alrededor del despertador */
+.page-nf .nf-grid {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 1280px);
+  margin: auto;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 1.25fr) minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    'c1 ph c2'
+    'c3 ph c4';
+  align-items: center;
+  gap: clamp(16px, 3vh, 34px) clamp(18px, 3vw, 48px);
+  padding-block: clamp(20px, 4vh, 48px) calc(clamp(16px, 3.4vh, 34px) + 72px);
+}
+.page-nf .nf-card--1 {
+  grid-area: c1;
+  align-self: end;
+}
+.page-nf .nf-card--2 {
+  grid-area: c2;
+  align-self: end;
+}
+.page-nf .nf-card--3 {
+  grid-area: c3;
+  align-self: start;
+}
+.page-nf .nf-card--4 {
+  grid-area: c4;
+  align-self: start;
+}
+.page-nf .nf-phone-slot {
+  grid-area: ph;
+  position: relative;
+  justify-self: center;
+  /* cabe siempre en alto, también en portátiles con poca pantalla */
+  width: min(100%, calc((100svh - var(--header-h)) * 0.62 * 898 / 881));
+  aspect-ratio: 898 / 881;
+  align-self: center;
+}
+
+/* Tarjetas de ventajas */
+.page-nf .nf-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: clamp(18px, 2vw, 26px);
+  box-shadow: 0 14px 40px rgba(45, 58, 100, 0.12);
+  display: grid;
+  gap: 8px;
+  opacity: 0;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+.page-nf .nf-card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--sky);
+  color: var(--navy);
+}
+.page-nf .nf-card-title {
+  margin: 4px 0 0;
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.1;
+  font-weight: 700;
+}
+.page-nf .nf-card-text {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+.page-nf .nf-card--hl {
+  background: var(--navy);
+  color: var(--cream);
+}
+.page-nf .nf-card--hl .nf-card-icon {
+  background: var(--accent);
+  color: var(--navy);
+}
+.page-nf .nf-card--hl .nf-card-text {
+  opacity: 0.9;
+}
+
+.page-nf .nf-short {
+  display: none;
+}
+
+/* El despertador: capas apiladas en el mismo encuadre */
+.page-nf .nf-phone {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 55%;
+  will-change: transform;
+}
+.page-nf .nf-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* el canvas aparece cuando están cargados todos los fotogramas; hasta entonces se ve la imagen */
+.page-nf .nf-canvas {
+  opacity: 0;
+}
+.page-nf .nf-canvas.is-on {
+  opacity: 1;
+}
+.page-nf .nf-frame.is-off {
+  visibility: hidden;
+}
+.page-nf .nf-shadow {
+  position: absolute;
+  left: 4%;
+  right: 6%;
+  bottom: 1%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(70, 20, 20, 0.32), transparent);
+  filter: blur(6px);
+}
+/* Suena: los fotogramas vibran (JS) y salen ondas junto a las campanas */
+.page-nf .nf-ring {
+  position: absolute;
+  top: 6%;
+  width: 14%;
+  aspect-ratio: 1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.page-nf .nf-ring--l {
+  left: 4%;
+}
+.page-nf .nf-ring--r {
+  right: 4%;
+  top: 8%;
+  transform: scaleX(-1);
+}
+.page-nf .nf-ring i {
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--nf-red);
+  border-color: transparent transparent transparent var(--nf-red);
+  border-radius: 50%;
+  opacity: 0;
+  animation: nf-wave 1.8s ease-out infinite;
+}
+.page-nf .nf-ring i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.page-nf .nf-ring i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes nf-wave {
+  0% {
+    transform: scale(0.4) translateX(20%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  34%,
+  100% {
+    transform: scale(1.15) translateX(-12%);
+    opacity: 0;
+  }
+}
+.page-nf .nf-scroll.is-ringing .nf-ring {
+  opacity: 1;
+}
+
+/* Botón al terminar la animación (sustituye a la pista de abajo) */
+.page-nf .nf-cta {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(16px, 3.4vh, 34px);
+  z-index: 4;
+  opacity: 0;
+  transform: translate3d(-50%, 24px, 0);
+  pointer-events: none;
+  box-shadow: 0 12px 30px rgba(45, 58, 100, 0.18);
+  will-change: transform, opacity;
+}
+.page-nf .nf-cta.is-on {
+  pointer-events: auto;
+}
+.page-nf .nf-hint {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(12px, 3vh, 28px);
+  transform: translateX(-50%);
+  z-index: 3;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--nf-red-dark);
+}
+.page-nf .nf-hint svg {
+  animation: nf-bob 1.4s ease-in-out infinite;
+}
+@keyframes nf-bob {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* ---------- 2 · Método Robin ---------- */
+
+.page-nf .nf-metodo {
+  padding-block: clamp(70px, 10vw, 120px);
+  background: var(--cream);
+}
+.page-nf .nf-head {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.page-nf .nf-head .display-md,
+.page-nf .nf-head .lead {
+  margin: 0;
+}
+.page-nf .nf-steps-wrap {
+  position: relative;
+  margin-top: clamp(40px, 6vw, 70px);
+}
+.page-nf .nf-steps {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 34px);
+}
+.page-nf .nf-step {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+  opacity: 0.35;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page-nf .nf-step.is-on {
+  opacity: 1;
+  transform: none;
+}
+.page-nf .nf-step-art {
+  position: relative;
+  width: clamp(120px, 12vw, 170px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--peach);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 6px var(--cream);
+  margin-bottom: 8px;
+}
+.page-nf .nf-step-art img {
+  width: 78%;
+  height: auto;
+}
+.page-nf .nf-step.is-on .nf-step-art {
+  animation: nf-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes nf-pop {
+  0% {
+    transform: scale(0.85);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.page-nf .nf-step-kicker {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nf-red);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 10px;
+  align-items: center;
+}
+.page-nf .nf-badge {
+  background: var(--accent);
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.page-nf .nf-step-title {
+  margin: 0;
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.15;
+}
+.page-nf .nf-step-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+.page-nf .nf-metodo-cta {
+  margin: clamp(40px, 5vw, 60px) 0 0;
+}
+
+/* ---------- 3 · Formulario ---------- */
+
+.page-nf .nf-final {
+  background: var(--navy);
+  color: var(--cream);
+  padding-block: clamp(70px, 9vw, 110px);
+  scroll-margin-top: calc(var(--header-h) - 10px);
+}
+.page-nf .nf-final-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(30px, 5vw, 80px);
+  align-items: center;
+}
+.page-nf .nf-final-copy {
+  display: grid;
+  gap: 18px;
+}
+.page-nf .nf-final-copy .display-md,
+.page-nf .nf-final-copy .lead,
+.page-nf .nf-final-copy .eyebrow {
+  margin: 0;
+}
+.page-nf .nf-ticks {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.page-nf .nf-ticks li {
+  position: relative;
+  padding-left: 32px;
+}
+.page-nf .nf-ticks li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-8' fill='none' stroke='%232d3a64' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 14px no-repeat;
+}
+.page-nf .nf-form-card {
+  background: #fff;
+  color: var(--navy);
+  border-radius: 20px;
+  padding: clamp(22px, 3vw, 36px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .page-nf .nf-card-text {
+    font-size: 14.5px;
+  }
+  .page-nf .nf-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .page-nf .nf-scroll {
+    height: 300vh;
+  }
+  .page-nf .nf-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      'ph ph'
+      'c1 c2'
+      'c3 c4';
+    align-content: center;
+    gap: 12px;
+    padding-block: 12px calc(clamp(16px, 3.4vh, 34px) + 64px);
+  }
+  .page-nf .nf-card--1,
+  .page-nf .nf-card--2,
+  .page-nf .nf-card--3,
+  .page-nf .nf-card--4 {
+    align-self: stretch;
+  }
+  .page-nf .nf-phone-slot {
+    width: min(52%, 300px);
+    justify-self: center;
+    margin: 0 0 4px;
+  }
+  .page-nf .nf-card {
+    padding: 14px;
+    gap: 6px;
+    border-radius: 14px;
+  }
+  .page-nf .nf-card-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .page-nf .nf-card-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .page-nf .nf-card-title {
+    font-size: 16px;
+    margin: 0;
+  }
+  .page-nf .nf-card-text {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .page-nf .nf-long {
+    display: none;
+  }
+  .page-nf .nf-short {
+    display: inline;
+  }
+  .page-nf .nf-steps {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  /* en móvil el dibujo va a la izquierda y el cable baja por esa columna, sin cruzar el texto */
+  .page-nf .nf-step {
+    grid-template-columns: 84px 1fr;
+    column-gap: 18px;
+    row-gap: 6px;
+    justify-items: start;
+    text-align: left;
+  }
+  .page-nf .nf-step-art {
+    grid-row: 1 / span 3;
+    width: 84px;
+    margin: 0;
+  }
+  .page-nf .nf-step-kicker {
+    justify-content: flex-start;
+  }
+  .page-nf .nf-final-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .page-nf .nf-card-text {
+    font-size: 12.5px;
+  }
+}
+
+/* Pantallas bajas (portátiles pequeños): tarjetas más compactas */
+@media (min-width: 901px) and (max-height: 760px) {
+  .page-nf .nf-card {
+    padding: 16px 18px;
+  }
+  .page-nf .nf-card-text {
+    font-size: 14px;
+  }
+  .page-nf .nf-card-icon {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-nf .nf-ring i,
+  .page-nf .nf-hint svg {
+    animation: none;
+  }
+  .page-nf .nf-step {
+    transition: none;
+  }
+}
+
+/* ---------- Cuenta atrás ---------- */
+
+.page-nf .nf-count {
+  display: flex;
+  gap: clamp(8px, 1vw, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.page-nf .nf-count li {
+  min-width: clamp(62px, 6vw, 84px);
+  padding: 10px 8px 8px;
+  border-radius: 14px;
+  background: var(--nf-red);
+  color: #fff;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  box-shadow: 0 10px 24px rgba(125, 20, 24, 0.22);
+}
+.page-nf .nf-count b {
+  font-family: var(--font-din);
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.page-nf .nf-count span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.page-nf .nf-count-label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nf-red-dark);
+}
+.page-nf .nf-count-done {
+  margin: 0;
+  font-weight: 700;
+  color: var(--nf-red-dark);
+}
+/* en el formulario (fondo azul) */
+.page-nf .nf-final .nf-count-label {
+  color: var(--accent);
+}
+.page-nf .nf-final .nf-count li {
+  background: var(--cream);
+  color: var(--navy);
+  box-shadow: none;
+}
+.page-nf .nf-final .nf-count-done {
+  color: var(--accent);
+}
+
+/* Fecha de cada tarjeta del calendario */
+.page-nf .nf-card-date {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nf-red);
+}
+.page-nf .nf-card--hl .nf-card-date {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .page-nf .nf-count li {
+    min-width: 58px;
+    padding: 8px 6px 6px;
+  }
+  .page-nf .nf-card-date {
+    font-size: 11px;
+  }
+}
+
+/* ---------- Formulario a mano en toda la página ---------- */
+
+/* Botón del hero (visible desde el principio, debajo de la cuenta atrás) */
+.page-nf .nf-hero-cta {
+  margin-top: 2px;
+  box-shadow: 0 12px 30px rgba(45, 58, 100, 0.18);
+}
+/* Enlace en la tarjeta destacada */
+.page-nf .nf-card-link {
+  justify-self: start;
+  margin-top: 4px;
+  font-weight: 800;
+  color: var(--accent);
+  text-decoration: none;
+}
+.page-nf .nf-card-link:hover {
+  text-decoration: underline;
+}
+.page-nf .nf-head .btn {
+  margin-top: 8px;
+}
+/* Barra fija: pastilla abajo a la derecha en escritorio, barra a todo el ancho en móvil */
+.page-nf .nf-sticky-cta {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 32px);
+  bottom: clamp(16px, 2.4vw, 32px);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 10px 10px 20px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--cream);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+.page-nf .nf-sticky-cta.is-hidden {
+  transform: translateY(140%);
+  opacity: 0;
+  pointer-events: none;
+}
+.page-nf .nf-sticky-text {
+  margin: 0;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.page-nf .nf-sticky-text strong {
+  color: var(--accent);
+}
+@media (max-width: 900px) {
+  .page-nf .nf-sticky-cta {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
+    justify-content: space-between;
+    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .page-nf .nf-sticky-text {
+    font-size: 13px;
+  }
+  .page-nf .nf-sticky-cta .btn {
+    white-space: nowrap;
+  }
+  .page-nf {
+    padding-bottom: 72px;
+  }
+  /* el CTA del final de la escena sobra: ya está la barra */
+  .page-nf .nf-cta {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .page-nf .nf-sticky-text {
+    display: none;
+  }
+  .page-nf .nf-sticky-cta .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-nf .nf-sticky-cta {
+    transition: none;
+  }
+}

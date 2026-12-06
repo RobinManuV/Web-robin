@@ -17,6 +17,7 @@ export default defineConfig({
         !page.includes('/estudiaenholanda/') &&
         !page.includes('/veteaholanda/') &&
         !page.includes('/telefonorojo/') &&
+        !page.includes('/numerusfixus/') &&
         !page.includes('/vaparaaholanda/') &&
         !page.includes('/webinar19-12/') &&
         !page.includes('/retarwebinar21-11/') &&

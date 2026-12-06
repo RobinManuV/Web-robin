@@ -1,0 +1,502 @@
+---
+import '../styles/pages/landing-numerusfixus.css';
+// Landing de campaña "Numerus Fixus": el plazo real es el 20 de diciembre.
+// Como /telefonorojo/: NO se enlaza desde ninguna parte de la web, no sale en el sitemap,
+// está en robots.txt y lleva noindex. Solo se llega con el enlace directo /numerusfixus/.
+// Solo en español (está en SOLO_ES de src/i18n/config.mjs). Los leads llegan con la etiqueta "numerusfixus".
+//
+// La idea: el cierre oficial de los grados Numerus Fixus en Studielink es el 15 de enero, pero los
+// colegios cierran por Navidad (en Madrid, del 23 de diciembre al 6 de enero, y el 7 y 8 tampoco hay
+// clase), así que conseguir los documentos entre el 8 y el 15 de enero es muy complicado.
+// Por eso la cuenta atrás va hasta el 20 de diciembre (FECHA_LIMITE).
+//
+// El despertador es una secuencia corta de fotogramas (00–07) que se pinta en un <canvas>: mientras
+// no haces scroll suena (tiembla en bucle) y al bajar se queda quieto y de él salen las tarjetas
+// del calendario. El guion es el mismo que el de /telefonorojo/ (está en el <script> del final).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import LeadForm from '../components/LeadForm.astro';
+
+const TAG = 'numerusfixus';
+// Fin de la cuenta atrás: domingo 20 de diciembre de 2026, 23:59:59 (Madrid, CET = UTC+1)
+const FECHA_LIMITE = '2026-12-20T23:59:59+01:00';
+const IMG = '/wp-content/uploads/2026/12/';
+// Fotogramas del despertador (8 imágenes, en dos tamaños: 900 px y 560 px de ancho)
+const FRAMES = `${IMG}despertador/despertador-`;
+
+const calendario = [
+  {
+    icon: 'cal',
+    fecha: '15 de enero',
+    title: 'Cierre oficial en Studielink',
+    text: 'Último día para pedir plaza en los grados Numerus Fixus: Medicina, Psicología, International Business…',
+    short: 'Último día para los grados con plazas limitadas.',
+  },
+  {
+    icon: 'cap',
+    fecha: '23 dic – 6 ene',
+    title: 'Los colegios cierran por Navidad',
+    text: 'Sin secretaría no hay certificados de notas, ni cartas del colegio, ni firmas. En Madrid, el 7 y el 8 de enero tampoco hay clase.',
+    short: 'Sin secretaría no hay certificados ni firmas.',
+  },
+  {
+    icon: 'doc',
+    fecha: '8 – 15 de enero',
+    title: 'Una semana para todo',
+    text: 'Cuando vuelven los colegios queda, como mucho, una semana para conseguir los documentos, traducirlos y subirlos. Sin margen para errores.',
+    short: 'Una semana para conseguirlo todo. Sin margen.',
+  },
+  {
+    icon: 'cal',
+    fecha: '20 de diciembre',
+    title: 'Tu fecha real',
+    text: 'Pide los documentos antes de que cierre el colegio. Nosotros te decimos cuáles necesitas y lo preparamos contigo.',
+    short: 'Pídelos antes de que cierre el colegio. Te decimos cuáles.',
+    destacada: true,
+  },
+];
+
+// Mismos textos que el Método Robin de la home
+const pasos = [
+  {
+    tab: 'Elige',
+    img: '/wp-content/uploads/2026/06/RobinTelescopio.webp',
+    title: 'Elegimos contigo, no por ti',
+    text: 'Analizamos tu perfil, tus notas y tu presupuesto, y te damos una lista corta de universidades que encajan contigo. Requisitos, costes y salidas encima de la mesa desde el primer día.',
+  },
+  {
+    tab: 'Aplica',
+    img: '/wp-content/uploads/2026/06/Robin-Carpetas.webp',
+    title: 'Tu aplicación, sin sustos',
+    text: 'Carta de motivación, documentos, plazos y plataformas como Studielink. Preparamos tu perfil contigo y lo revisamos todo antes de enviarlo para que no se escape nada.',
+  },
+  {
+    tab: 'Aterriza',
+    img: '/wp-content/uploads/2026/06/RobinHouse.webp',
+    badge: 'Housing garantizado',
+    title: 'Tu casa, asegurada',
+    text: 'Encontrar piso siendo estudiante internacional en Holanda es un deporte extremo. Lo sabemos porque lo vivimos. Por eso, desde el principio, te garantizamos como mínimo una opción de alojamiento asegurada, y te ayudamos con la mudanza para que llegues con todo organizado.',
+  },
+  {
+    tab: 'Despega',
+    img: '/wp-content/uploads/2026/06/RobinGraduated.webp',
+    title: 'Seguimos contigo cuando llegas',
+    text: 'No desaparecemos cuando te admiten. Te acompañamos en los últimos pasos, resolvemos tus dudas y te asesoramos con las ayudas al estudiante para que empieces tu nueva etapa con confianza.',
+  },
+];
+---
+
+<Base
+  pageClass="page-nf"
+  title="Numerus Fixus: tu plazo real es el 20 de diciembre | Project Robin"
+  description="El cierre oficial es el 15 de enero, pero en Navidad los colegios no trabajan. Pide tus documentos antes del 20 de diciembre: te ayudamos con todo."
+  image={`${FRAMES}900-00.webp`}
+  noindex
+>
+  <!-- 1 · EL DESPERTADOR (escena fija mientras haces scroll) -->
+  <section class="nf-scroll" data-nf aria-label="Numerus Fixus: tu plazo real es el 20 de diciembre">
+    <div class="nf-sticky">
+      <div class="nf-title" data-nf-title>
+        <h1 class="display nf-h1">Numerus Fixus: tu plazo real es el <span class="nf-hl">20 de diciembre</span></h1>
+        <p class="lead nf-sub">El cierre oficial es el 15 de enero, pero en Navidad los colegios no trabajan. Si esperas a enero, no te dará tiempo a reunir los documentos.</p>
+        <div class="nf-countdown" data-nf-count data-nf-until={FECHA_LIMITE}>
+          <p class="nf-count-label">Quedan</p>
+          <ul class="nf-count" aria-label="Cuenta atrás hasta el 20 de diciembre">
+            <li><b data-nf-d>–</b><span>días</span></li>
+            <li><b data-nf-h>–</b><span>horas</span></li>
+            <li><b data-nf-m>–</b><span>min</span></li>
+            <li><b data-nf-s>–</b><span>seg</span></li>
+          </ul>
+          <p class="nf-count-done" data-nf-done hidden>El 20 de diciembre ya ha pasado. Aún llegas al 15 de enero si te mueves hoy.</p>
+        </div>
+        <a class="btn nf-hero-cta" href="#formulario">Quiero llegar a tiempo</a>
+      </div>
+
+      <div class="nf-grid" data-nf-grid>
+        {
+          calendario.map((v, i) => (
+            <article class:list={['nf-card', `nf-card--${i + 1}`, { 'nf-card--hl': v.destacada }]} data-nf-card>
+              <span class="nf-card-icon">
+                <Icon name={v.icon} size={26} />
+              </span>
+              <p class="nf-card-date">{v.fecha}</p>
+              <h2 class="nf-card-title">{v.title}</h2>
+              <p class="nf-card-text">
+                <span class="nf-long">{v.text}</span>
+                <span class="nf-short">{v.short}</span>
+              </p>
+              {v.destacada && <a class="nf-card-link" href="#formulario">Empieza ahora →</a>}
+            </article>
+          ))
+        }
+
+        <div class="nf-phone-slot" data-nf-slot>
+          <div class="nf-phone" data-nf-phone>
+            <span class="nf-shadow" aria-hidden="true"></span>
+            <img
+              class="nf-frame"
+              src={`${FRAMES}900-00.webp`}
+              srcset={`${FRAMES}560-00.webp 560w, ${FRAMES}900-00.webp 900w`}
+              sizes="(max-width: 900px) 60vw, 40vw"
+              alt="Despertador rojo sonando"
+              width="900"
+              height="883"
+              fetchpriority="high"
+              data-nf-img
+            />
+            <canvas class="nf-frame nf-canvas" width="900" height="883" aria-hidden="true" data-nf-canvas></canvas>
+            <span class="nf-ring nf-ring--l" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="nf-ring nf-ring--r" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+      </div>
+
+      <a class="btn nf-cta" href="#formulario" data-nf-cta tabindex="-1">Quiero llegar a tiempo</a>
+
+      <p class="nf-hint" data-nf-hint aria-hidden="true">
+        <span>Desliza y te explicamos por qué</span>
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </p>
+    </div>
+  </section>
+
+  <!-- 2 · FORMULARIO (justo después de la escena, para llegar pronto) -->
+  <section class="nf-final" id="formulario">
+    <div class="container nf-final-grid">
+      <div class="nf-final-copy">
+        <p class="eyebrow text-accent">Antes del 20 de diciembre</p>
+        <h2 class="display-md">Lo dejamos listo antes de Navidad.</h2>
+        <p class="lead">Déjanos tus datos y te llamamos: revisamos tu caso, te decimos qué documentos pedir al colegio y te ayudamos con la solicitud en Studielink. La primera llamada es gratuita y no te compromete a nada.</p>
+        <div class="nf-countdown" data-nf-count data-nf-until={FECHA_LIMITE}>
+          <p class="nf-count-label">Tiempo para pedir los documentos</p>
+          <ul class="nf-count" aria-label="Cuenta atrás hasta el 20 de diciembre">
+            <li><b data-nf-d>–</b><span>días</span></li>
+            <li><b data-nf-h>–</b><span>horas</span></li>
+            <li><b data-nf-m>–</b><span>min</span></li>
+            <li><b data-nf-s>–</b><span>seg</span></li>
+          </ul>
+          <p class="nf-count-done" data-nf-done hidden>El 20 de diciembre ya ha pasado. Aún llegas al 15 de enero si te mueves hoy.</p>
+        </div>
+        <ul class="nf-ticks">
+          <li>Te respondemos en menos de 24 horas laborables.</li>
+          <li>Hablas con gente que ya estudió en Holanda.</li>
+          <li>Sin compromiso y sin letra pequeña.</li>
+        </ul>
+      </div>
+      <div class="nf-form-card">
+        <LeadForm form="contacto" tag={TAG} servicio="Asesoramiento Completo" submitLabel="Quiero llegar a tiempo" />
+      </div>
+    </div>
+  </section>
+  <!-- 3 · MÉTODO ROBIN -->
+  <section class="nf-metodo" data-nf-metodo>
+    <div class="container">
+      <div class="nf-head center">
+        <p class="eyebrow">Método Robin</p>
+        <h2 class="display-md">Cuatro pasos. Y a tiempo.</h2>
+        <p class="lead">Sin falsas promesas. Un proceso claro, transparente y probado. Paso a paso</p>
+        <a class="btn" href="#formulario">Quiero llegar a tiempo</a>
+      </div>
+      <div class="nf-steps-wrap">
+        <ol class="nf-steps">
+          {
+            pasos.map((p, i) => (
+              <li class="nf-step" data-nf-step>
+                <span class="nf-step-art">
+                  <img src={p.img} alt="" width="220" height="220" loading="lazy" />
+                </span>
+                <p class="nf-step-kicker">
+                  {i + 1} · {p.tab}
+                  {p.badge && <span class="nf-badge">{p.badge}</span>}
+                </p>
+                <h3 class="nf-step-title">{p.title}</h3>
+                <p class="nf-step-text">{p.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <p class="center nf-metodo-cta">
+        <a class="btn" href="#formulario">Quiero llegar a tiempo</a>
+      </p>
+    </div>
+  </section>
+
+
+  <!-- Barra fija: el formulario siempre a un toque (se esconde cuando el formulario está a la vista) -->
+  <div class="nf-sticky-cta" data-nf-bar>
+    <p class="nf-sticky-text">Tu plazo real: <strong>20 de diciembre</strong></p>
+    <a class="btn" href="#formulario">Quiero llegar a tiempo</a>
+  </div>
+</Base>
+
+<script>
+  // ---------- Guion de la animación ----------
+  // p = progreso del scroll dentro de la escena (0 → 1). Se suaviza con un "lerp" en cada frame
+  // para que el movimiento sea fluido aunque la rueda del ratón vaya a saltos.
+  const root = document.querySelector('[data-nf]');
+  if (root) {
+    const $ = (s) => root.querySelector(s);
+    const title = $('[data-nf-title]');
+    const hint = $('[data-nf-hint]');
+    const cta = $('[data-nf-cta]');
+    const slot = $('[data-nf-slot]');
+    const phone = $('[data-nf-phone]');
+    const img = $('[data-nf-img]');
+    const canvas = $('[data-nf-canvas]');
+    const ctx = canvas.getContext('2d');
+    const cards = [...root.querySelectorAll('[data-nf-card]')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const seg = (p, a, b) => clamp((p - a) / (b - a));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+    const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    // ----- Fotogramas -----
+    const RING = [0, 1, 2, 3, 4, 5, 6, 7]; // el despertador tiembla
+    const LAST = RING.length - 1;
+    const base = img.currentSrc ? img.currentSrc : img.src;
+    const size = (slot.clientWidth || 400) * (devicePixelRatio || 1) > 620 ? 900 : 560;
+    const urlFor = (i) => base.replace(/-(560|900)-\d\d\.webp.*$/, `-${size}-${String(i).padStart(2, '0')}.webp`);
+    const frames = [];
+    let loaded = 0;
+    let ready = false;
+    for (let i = 0; i <= LAST; i++) {
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => {
+        loaded++;
+        if (loaded === LAST + 1) {
+          ready = true;
+          canvas.width = im.naturalWidth;
+          canvas.height = im.naturalHeight;
+          canvas.classList.add('is-on');
+          img.classList.add('is-off');
+          draw(lastFrame, true);
+        }
+      };
+      frames[i] = im;
+    }
+    // primero el que se ve, luego el resto
+    frames[0].src = urlFor(0);
+    const loadRest = () => frames.forEach((im, i) => i && (im.src = urlFor(i)));
+    if (document.readyState === 'complete') loadRest();
+    else addEventListener('load', loadRest, { once: true });
+
+    // Pinta un fotograma "decimal": mezcla el anterior con el siguiente para que no vaya a saltos
+    let lastFrame = 0;
+    const draw = (f, force) => {
+      if (!ready) {
+        lastFrame = f;
+        return;
+      }
+      if (!force && Math.abs(f - lastFrame) < 0.004) return;
+      lastFrame = f;
+      const i = Math.floor(f);
+      const k = f - i;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.globalAlpha = 1;
+      ctx.drawImage(frames[i], 0, 0, canvas.width, canvas.height);
+      if (k > 0.01 && frames[i + 1]) {
+        ctx.globalAlpha = k;
+        ctx.drawImage(frames[i + 1], 0, 0, canvas.width, canvas.height);
+        ctx.globalAlpha = 1;
+      }
+    };
+
+    // Alarma: dos ráfagas de temblor y pausa, mientras no se haya empezado a bajar
+    let ringing = false;
+    let ringRaf = 0;
+    let ringT0 = 0;
+    const ringTick = (t) => {
+      if (!ringing) {
+        ringRaf = 0;
+        return;
+      }
+      const ms = (t - ringT0) % 1900;
+      const step = 45; // ms por fotograma
+      const burst = RING.length * step * 2; // cada ráfaga: ida y vuelta por los fotogramas
+      let f = 0;
+      const inBurst = (o) => ms >= o && ms < o + burst;
+      const o = inBurst(0) ? 0 : inBurst(burst + 120) ? burst + 120 : -1;
+      if (o >= 0) {
+        const n = Math.floor((ms - o) / step) % (RING.length * 2);
+        f = RING[n < RING.length ? n : RING.length * 2 - 1 - n];
+      }
+      draw(f, true);
+      ringRaf = requestAnimationFrame(ringTick);
+    };
+    const setRinging = (on) => {
+      if (reduce.matches) on = false;
+      root.classList.toggle('is-ringing', on);
+      if (on === ringing) return;
+      ringing = on;
+      if (on) {
+        ringT0 = performance.now();
+        if (!ringRaf) ringRaf = requestAnimationFrame(ringTick);
+      }
+    };
+
+    let geo = null;
+
+    // Medidas: dónde empieza el despertador (centrado bajo el título) y dónde va cada tarjeta
+    const measure = () => {
+      const st = root.querySelector('.nf-sticky').getBoundingClientRect();
+      cards.forEach((c) => (c.style.transform = 'none'));
+      const ph = slot.getBoundingClientRect();
+      const tt = title.getBoundingClientRect();
+      const hintH = hint.offsetHeight + 34; // la pista "Desliza" va abajo del todo
+      const free = st.bottom - hintH - tt.bottom; // hueco entre el título y la pista
+      const startCy = tt.bottom + free * 0.52;
+      const narrow = innerWidth <= 900;
+      const fitW = (st.width * 0.92) / ph.width; // que nunca se salga por los lados
+      const startScale = clamp(Math.min((free * 0.9) / ph.height, fitW), 0.6, 1.5);
+      const midScale = clamp(Math.min(((st.height - 40) * 0.7) / ph.height, fitW, narrow ? 1.15 : 1.3), 0.6, 1.3);
+      const phCx = ph.left + ph.width / 2;
+      const phCy = ph.top + ph.height / 2;
+      geo = {
+        start: { y: startCy - phCy, x: st.left + st.width / 2 - phCx, s: startScale },
+        mid: { y: st.top + st.height * (narrow ? 0.47 : 0.52) - phCy, x: st.left + st.width / 2 - phCx, s: midScale },
+        cards: cards.map((c) => {
+          const r = c.getBoundingClientRect();
+          return { dx: phCx - (r.left + r.width / 2), dy: phCy - (r.top + r.height / 2) };
+        }),
+      };
+    };
+
+    const apply = (p) => {
+      if (!geo) measure();
+      setRinging(p < 0.012);
+
+      // Título y pista
+      const tOut = easeInOut(seg(p, 0.02, 0.2));
+      title.style.opacity = String(1 - tOut);
+      title.style.transform = `translate3d(0, ${-60 * tOut}px, 0)`;
+      hint.style.opacity = String(1 - seg(p, 0, 0.06));
+
+      // Despertador: bajo el título → centro → su hueco entre las tarjetas
+      const toMid = easeInOut(seg(p, 0.03, 0.3));
+      const toEnd = easeInOut(seg(p, 0.48, 0.66));
+      const g = geo;
+      const x = lerp(lerp(g.start.x, g.mid.x, toMid), 0, toEnd);
+      const y = lerp(lerp(g.start.y, g.mid.y, toMid), 0, toEnd);
+      const s = lerp(lerp(g.start.s, g.mid.s, toMid), 1, toEnd);
+      phone.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
+
+      // Cuando deja de sonar, el despertador se queda quieto
+      if (!ringing) draw(0);
+
+      // Botón "Reservar ahora": aparece cuando termina la animación
+      const c1 = easeOut(seg(p, 0.86, 0.95));
+      cta.style.opacity = String(c1);
+      cta.style.transform = `translate3d(-50%, ${(1 - c1) * 24}px, 0)`;
+      const on = c1 > 0.5;
+      cta.classList.toggle('is-on', on);
+      cta.tabIndex = on ? 0 : -1;
+
+      // Tarjetas del calendario: salen del despertador, una detrás de otra
+      cards.forEach((c, i) => {
+        const e = easeOut(seg(p, 0.52 + i * 0.07, 0.72 + i * 0.07));
+        const o = g.cards[i];
+        const rot = (i % 2 ? 1 : -1) * 14 * (1 - e);
+        c.style.opacity = String(clamp(e * 1.6));
+        c.style.transform = `translate3d(${o.dx * (1 - e)}px, ${o.dy * (1 - e)}px, 0) scale(${0.2 + 0.8 * e}) rotate(${rot}deg)`;
+      });
+    };
+
+    // Bucle suave: solo corre mientras hay movimiento
+    let target = 0,
+      cur = 0,
+      raf = 0;
+    const readScroll = () => {
+      const r = root.getBoundingClientRect();
+      const sticky = root.querySelector('.nf-sticky');
+      const top = parseFloat(getComputedStyle(sticky).top) || 0; // la escena se queda fija bajo la cabecera
+      const total = root.offsetHeight - sticky.offsetHeight;
+      target = clamp((top - r.top) / Math.max(1, total));
+    };
+    const tick = () => {
+      cur += (target - cur) * 0.085;
+      if (Math.abs(target - cur) < 0.0004) cur = target;
+      apply(cur);
+      raf = cur === target ? 0 : requestAnimationFrame(tick);
+    };
+    const kick = () => {
+      readScroll();
+      if (reduce.matches) {
+        cur = target;
+        apply(cur);
+        return;
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    const init = () => {
+      geo = null;
+      measure();
+      readScroll();
+      cur = target;
+      apply(cur);
+    };
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', init);
+    img.complete || img.addEventListener('load', init, { once: true });
+    init();
+  }
+
+  // ---------- Cuenta atrás hasta el 20 de diciembre ----------
+  // Todas las cuentas de la página usan la fecha de data-nf-until (hora de Madrid).
+  document.querySelectorAll('[data-nf-count]').forEach((box) => {
+    const until = new Date(box.dataset.nfUntil).getTime();
+    const cell = (k) => box.querySelector(`[data-nf-${k}]`);
+    const cells = { d: cell('d'), h: cell('h'), m: cell('m'), s: cell('s') };
+    const list = box.querySelector('.nf-count');
+    const done = box.querySelector('[data-nf-done]');
+    const pad = (n) => String(n).padStart(2, '0');
+    const tickCount = () => {
+      let left = Math.max(0, Math.floor((until - Date.now()) / 1000));
+      if (left === 0) {
+        list.hidden = true;
+        done.hidden = false;
+        return false;
+      }
+      cells.d.textContent = String(Math.floor(left / 86400));
+      left %= 86400;
+      cells.h.textContent = pad(Math.floor(left / 3600));
+      left %= 3600;
+      cells.m.textContent = pad(Math.floor(left / 60));
+      cells.s.textContent = pad(left % 60);
+      return true;
+    };
+    if (tickCount()) {
+      const id = setInterval(() => tickCount() || clearInterval(id), 1000);
+    }
+  });
+
+  // ---------- Barra fija: se esconde mientras el formulario está en pantalla ----------
+  const bar = document.querySelector('[data-nf-bar]');
+  const formSec = document.getElementById('formulario');
+  if (bar && formSec) {
+    new IntersectionObserver((entries) => entries.forEach((e) => bar.classList.toggle('is-hidden', e.isIntersecting)), {
+      threshold: 0.15,
+    }).observe(formSec);
+  }
+
+  // ---------- Método Robin: cada paso aparece al llegar a él ----------
+  const steps = document.querySelectorAll('[data-nf-step]');
+  if (steps.length) {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-on');
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: '0px 0px -15% 0px' }
+    );
+    steps.forEach((s) => io.observe(s));
+  }
+</script>
