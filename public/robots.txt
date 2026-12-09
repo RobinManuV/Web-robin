@@ -14,5 +14,6 @@ Disallow: /retarwebinar21-11/
 Disallow: /robin-junior-retarwebinar21-11/
 Disallow: /unitourlisboa/
 Disallow: /parkschooltalk/
+Disallow: /charlascolegios/
 
 Sitemap: https://project-robin.com/sitemap-index.xml

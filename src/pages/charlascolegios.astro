@@ -1,0 +1,40 @@
+---
+import '../styles/pages/landing-unitour.css';
+// Landing de las charlas en colegios de España: la abren los alumnos desde el QR que enseñamos en la charla.
+// Reutiliza el diseño de /unitourlisboa/ (clases .ut-*), pero en español y SOLO con el formulario.
+// NO se enlaza desde ninguna parte de la web, no sale en el sitemap, está en robots.txt y lleva noindex.
+// Solo existe en español (ver SOLO_ES en src/i18n/config.mjs).
+//
+// UN SOLO FORMULARIO (form="charlacolegios" en LeadForm.astro): nombre, email, teléfono, colegio, curso y
+// "¿Qué carreras te interesan?" (opcional). Esa respuesta va en el campo "mensaje", así que llega como
+// comentario a Notion ("comentario primer contacto") y al CRM. Los leads llegan con la etiqueta TAG.
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+
+const TAG = 'charlascolegios';
+---
+
+<Base
+  pageClass="page-ut"
+  title="Charla en tu colegio: estudiar fuera con Project Robin"
+  description="¿Nos has escuchado en la charla de tu colegio? Déjanos tus datos y te contamos todo sobre estudiar en el extranjero: universidades, costes, plazos y alojamiento."
+  noindex
+>
+  <section class="ut-hero">
+    <div class="ut-hero-inner">
+      <div class="ut-hero-text">
+        <p class="ut-pill">Charla en tu colegio · Project Robin</p>
+        <h1 class="ut-title">Gracias por escucharnos. <span class="ut-hl">Seguimos hablando.</span></h1>
+        <p class="ut-lead">
+          Déjanos tus datos y te escribimos en menos de 24 horas laborables para resolver tus dudas sobre estudiar fuera.
+        </p>
+      </div>
+
+      <div class="ut-card" id="contacto">
+        <h2 class="ut-card-title">Déjanos tus datos</h2>
+        <p class="ut-card-sub">Te lleva menos de un minuto.</p>
+        <LeadForm form="charlacolegios" tag={TAG} submitLabel="Enviar mis datos" />
+      </div>
+    </div>
+  </section>
+</Base>

@@ -17,6 +17,9 @@ import SistemaCursoField from './SistemaCursoField.astro';
 //   (charla: alumnos que nos escuchan en una charla en un colegio con varios sistemas educativos. En INGLÉS.
 //    Pide sistema (IB / británico / portugués) y curso de ese sistema, y qué servicio le interesa.
 //    `colegio` es el nombre del colegio, que sale ya escrito. Se usa en /parkschooltalk/)
+//   (charlacolegios: alumnos que nos escuchan en una charla en un colegio de España. En ESPAÑOL.
+//    Nombre, email, teléfono, colegio, curso y "¿Qué carreras te interesan?" (texto libre opcional, va en "mensaje"
+//    y por eso llega como comentario a Notion y al CRM). Se usa en /charlascolegios/)
 //   colegio: valor por defecto del campo "School" (solo form="charla")
 //   tag:  etiqueta del origen (se puede sobrescribir con ?origen= en la URL)
 //   allowUrlTag: si true, usa ?origen= de la URL (página de contacto)
@@ -191,6 +194,34 @@ const SERVICIOS = ['Asesoramiento Completo', 'Aeroespaciales Delft', 'Pack Llega
         <div class="field full">
           <label for={`${id}-msg`}>Anything you'd like to ask us? <small>(optional)</small></label>
           <textarea id={`${id}-msg`} name="mensaje" placeholder="What you'd like to study, where, your doubts…" />
+        </div>
+      </div>
+    )
+  }
+
+  {
+    form === 'charlacolegios' && (
+      <div class="form-grid">
+        <div class="field full">
+          <label for={`${id}-name`}>Nombre <span class="req">*</span></label>
+          <input id={`${id}-name`} name="nombre" placeholder="Nombre y apellidos" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for={`${id}-email`}>Correo electrónico <span class="req">*</span></label>
+          <input id={`${id}-email`} type="email" name="email" placeholder="Correo electrónico" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for={`${id}-tel`}>Teléfono <span class="req">*</span></label>
+          <input id={`${id}-tel`} type="tel" name="telefono" placeholder="Número de teléfono" autocomplete="tel" required />
+        </div>
+        <div class="field full">
+          <label for={`${id}-col`}>Colegio <span class="req">*</span></label>
+          <input id={`${id}-col`} name="colegio" placeholder="Nombre de tu colegio" autocomplete="organization" required />
+        </div>
+        <CursoField id={`${id}-curso`} dark={dark} />
+        <div class="field full">
+          <label for={`${id}-msg`}>¿Qué carreras te interesan? <small>(opcional)</small></label>
+          <textarea id={`${id}-msg`} name="mensaje" placeholder="Escribe las carreras que te interesan, aunque aún no lo tengas claro…" />
         </div>
       </div>
     )
