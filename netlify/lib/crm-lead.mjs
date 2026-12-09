@@ -23,6 +23,7 @@ export async function saveCrmLead(lead) {
     lead.cargo && `Cargo: ${clean(lead.cargo, 160)}`,
   ].filter(Boolean).join('\n\n');
   const now = new Date().toISOString();
+  const eventCampaign = eventCampaignForLanding(lead.page);
   let retargeting = isRetargetingReservation(lead);
   const row = {
     name: clean(lead.name, 240) || clean(lead.email, 320) || clean(lead.phone, 80) || 'Lead web',
@@ -32,8 +33,10 @@ export async function saveCrmLead(lead) {
     body_text: message || details || null,
     comment: details || null,
     crm_stage: 'Por contactar',
+    ...(eventCampaign ? { campaign_notion_urls: [eventCampaign] } : {}),
     source_payload: {
-      source: 'website',
+      source: eventCampaign ? 'event' : 'website',
+      ...(eventCampaign ? { campaign_name: eventCampaign } : {}),
       form_name: clean(lead.form, 80) || 'contacto',
       tag: clean(lead.tag, 100) || null,
       page_url: clean(lead.page, 300) || null,
@@ -73,15 +76,28 @@ export async function saveCrmLead(lead) {
       ...(!existing ? { exclude_from_acquisition: true } : {}),
     };
   } else if (existing) {
-    row.source_payload = { ...(existing.source_payload || {}), ...row.source_payload };
+    const submittedPayload = eventCampaign
+      ? Object.fromEntries(Object.entries(row.source_payload).filter(([, value]) => value != null))
+      : row.source_payload;
+    row.source_payload = { ...(existing.source_payload || {}), ...submittedPayload };
   }
   // Reactivation must not reset acquisition, stage or advisor on an existing lead.
-  const fields = retargeting && existing ? { source_payload: row.source_payload, source_updated_at: now } : row;
+  const { crm_stage: _stage, source_created_at: _entryDate, ...eventUpdate } = row;
+  const fields = retargeting && existing ? { source_payload: row.source_payload, source_updated_at: now }
+    : eventCampaign && existing ? eventUpdate : row;
   const response = existing
     ? await fetch(`${endpoint}?id=eq.${encodeURIComponent(existing.id)}`, { method: 'PATCH', headers, body: JSON.stringify(fields) })
     : await fetch(endpoint, { method: 'POST', headers, body: JSON.stringify(fields) });
   if (!response.ok) throw new Error(`Supabase ${response.status}: ${await response.text()}`);
   return { saved: true, updated: Boolean(existing) };
+}
+
+function eventCampaignForLanding(pageUrl) {
+  try {
+    const url = new URL(String(pageUrl || ''), 'https://project-robin.com');
+    if (!['http:', 'https:'].includes(url.protocol) || !['project-robin.com', 'www.project-robin.com'].includes(url.hostname)) return null;
+    return url.pathname.replace(/\/+$/, '').toLowerCase() === '/webinar19-12' ? 'Webinar 19-12' : null;
+  } catch (_) { return null; }
 }
 
 function isRetargetingReservation(lead) {

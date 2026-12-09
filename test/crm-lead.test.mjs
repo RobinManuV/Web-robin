@@ -28,6 +28,47 @@ function mockCrm(t, { byEmail = null, byPhone = null, lookupStatus = 200, writeS
   return calls;
 }
 
+test('el formulario de Webinar 19-12 guarda origen Eventos y campaña para cualquier curso', async t => {
+  const calls = mockCrm(t);
+  for (const page of ['/webinar19-12/', 'https://project-robin.com/WEBINAR19-12?utm_source=meta', 'https://www.project-robin.com/webinar19-12/#registro']) {
+    await saveCrmLead({ name: 'Familia webinar', email: 'webinar@example.com', form: 'webinar', page, lang: 'es', curso: '1º de Bachillerato' });
+  }
+  for (const { row } of calls.filter(call => call.method === 'POST')) {
+    assert.equal(row.source_payload.source, 'event');
+    assert.equal(row.source_payload.campaign_name, 'Webinar 19-12');
+    assert.deepEqual(row.campaign_notion_urls, ['Webinar 19-12']);
+    assert.equal(row.source_payload.course, '1º de Bachillerato');
+    assert.equal(row.source_payload.lang, 'es');
+    assert.equal(row.crm_stage, 'Por contactar');
+  }
+  assert.equal(calls.filter(call => call.method === 'POST').length, 3);
+});
+
+test('un registro repetido del webinar conserva entrada y estado del contacto existente', async t => {
+  const calls = mockCrm(t, { byEmail: { id: 'existing', source_payload: { crm_notes: [{ body: 'Nota existente' }], utm_medium: 'social' } } });
+  await saveCrmLead({ name: 'Familia webinar', email: 'known@example.com', form: 'webinar', page: '/webinar19-12/' });
+  const write = calls.find(call => call.method === 'PATCH');
+  assert.equal(write.row.source_created_at, undefined);
+  assert.equal(write.row.crm_stage, undefined);
+  assert.equal(write.row.owner_names, undefined);
+  assert.equal(write.row.source_payload.source, 'event');
+  assert.equal(write.row.source_payload.campaign_name, 'Webinar 19-12');
+  assert.deepEqual(write.row.source_payload.crm_notes, [{ body: 'Nota existente' }]);
+  assert.equal(write.row.source_payload.utm_medium, 'social');
+});
+
+test('otras páginas y dominios no se reclasifican como Webinar 19-12', async t => {
+  const calls = mockCrm(t);
+  for (const page of ['/webinar21-11/', '/webinar19-12-extra/', '/contacto/?next=/webinar19-12/', 'https://example.com/webinar19-12/', 'javascript:/webinar19-12/']) {
+    await saveCrmLead({ name: 'Contacto', email: 'other@example.com', form: 'contacto', page });
+  }
+  for (const { row } of calls.filter(call => call.method === 'POST')) {
+    assert.equal(row.source_payload.source, 'website');
+    assert.equal(row.source_payload.campaign_name, undefined);
+    assert.equal(row.campaign_notion_urls, undefined);
+  }
+});
+
 test('nuevas reservas de la landing guardan la marca y se excluyen de captación', async (t) => {
   const calls = mockCrm(t);
   const result = await saveCrmLead({ ...reservation, curso: 'Penúltimo curso (1º Bach, IB1, Year 12…)' });
