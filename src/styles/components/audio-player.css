@@ -1,0 +1,60 @@
+/* Componente AudioPlayer.astro */
+
+.aud {
+  position: relative;
+  width: 100%;
+  background: var(--navy);
+  overflow: hidden;
+  cursor: pointer;
+}
+.aud.rounded {
+  border-radius: 18px;
+}
+.aud > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.aud .aud-play {
+  position: absolute;
+  left: 50%;
+  top: var(--play-y, 50%);
+  translate: -50% -50%;
+  width: 64px;
+  height: 64px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.35));
+  transition: transform 0.2s;
+}
+.aud:hover .aud-play {
+  transform: scale(1.08);
+}
+/* Barra de reproducción: aparece al pulsar play, sobre la parte baja de la portada */
+.aud audio {
+  display: none;
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  width: calc(100% - 28px);
+  height: 44px;
+}
+/* Tarjetas estrechas (móvil): botón algo más pequeño para que no tape el título de la portada */
+@media (max-width: 900px) {
+  .aud .aud-play {
+    width: 50px;
+    height: 50px;
+  }
+}
+.aud.is-on {
+  cursor: default;
+}
+.aud.is-on .aud-play {
+  display: none;
+}
+.aud.is-on audio {
+  display: block;
+}

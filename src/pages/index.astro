@@ -100,6 +100,36 @@ const equipoFotos = [
   '/wp-content/uploads/2026/10/manuel.webp',
 ];
 
+// "Robin en los medios": logos de los medios que nos han entrevistado, cada uno enlaza a su entrevista.
+// `h` = alto del logo en ordenador (los logos anchos van más bajos para que pesen lo mismo a la vista).
+const MEDIOS = '/wp-content/uploads/2026/12/';
+const medios = [
+  {
+    nombre: 'Intereconomía',
+    logo: `${MEDIOS}medios-intereconomia.webp`,
+    w: 217,
+    h: 76,
+    url: 'https://www.intereconomia.com/programas/somos-el-hermano-mayor-de-los-estudiantes-20241202-1215/',
+    label: 'Ver la entrevista a Project Robin en Intereconomía',
+  },
+  {
+    nombre: 'Onda Cero',
+    logo: `${MEDIOS}medios-onda-cero.webp`,
+    w: 259,
+    h: 70,
+    url: 'https://www.youtube.com/watch?v=DdDkl6phoI8',
+    label: 'Ver la entrevista a Project Robin en Onda Cero',
+  },
+  {
+    nombre: 'Capital Radio',
+    logo: `${MEDIOS}medios-capital-radio.webp`,
+    w: 857,
+    h: 46,
+    url: 'https://www.capitalradio.es/audio/6b12e183d5c37022bd24bb0d/144698970',
+    label: 'Escuchar la entrevista a Project Robin en Capital Radio',
+  },
+];
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -314,6 +344,24 @@ const schema = {
         }
       </dl>
       <p class="stats-foot">{CIFRAS_NOTA}</p>
+    </div>
+  </section>
+
+  <!-- EN LOS MEDIOS -->
+  <section class="medios">
+    <div class="container center">
+      <h2 class="eyebrow">Robin en los medios</h2>
+      <ul class="medios-logos">
+        {
+          medios.map((m) => (
+            <li>
+              <a href={m.url} target="_blank" rel="noopener" aria-label={m.label}>
+                <img src={m.logo} alt={m.nombre} width={Math.round((m.w * m.h) / 200)} height={m.h} style={`--h:${m.h}px`} loading="lazy" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 

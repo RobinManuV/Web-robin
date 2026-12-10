@@ -2,6 +2,7 @@
 import '../styles/pages/sobre-nosotros.css';
 import Base from '../layouts/Base.astro';
 import YouTube from '../components/YouTube.astro';
+import AudioPlayer from '../components/AudioPlayer.astro';
 import { EQUIPO } from '../data/site.js';
 
 // Equipo (foto redonda + nombre + puesto). Sin `photo` se muestra un círculo con las iniciales:
@@ -26,6 +27,9 @@ const equipo = [
   { name: 'Myriam Leon', role: 'Responsable de ventas B2B', photo: `${FOTO_B}miriam.webp`, photoBack: `${FOTO_B}miriam-pajaro.webp` },
 ];
 const iniciales = (n) => n.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+// Entrevistas. Con `audio` (MP3 en /public) se muestra un reproductor con la portada `poster`;
+// sin `audio`, el vídeo de YouTube de `url`. En móvil se ven en carrusel, empezando por la primera.
+const AUDIO = '/wp-content/uploads/2026/12/';
 const prensa = [
   {
     medio: 'Intereconomía',
@@ -44,6 +48,18 @@ const prensa = [
     text: 'En esta charla revelamos nuestro propósito: la forma en que conectamos jóvenes con oportunidades internacionales reales, no promesas.',
     cta: 'Escuchar podcast',
     url: 'https://youtu.be/DdDkl6phoI8',
+  },
+  {
+    medio: 'Capital Radio',
+    sub: 'Programa “El Balance”',
+    kicker: 'Nos entrevistó Capital Radio',
+    title: 'El modelo de negocio que triunfa entre los estudiantes españoles',
+    text: 'Contamos en Capital Radio por qué cada vez más estudiantes españoles eligen formarse fuera y cómo los acompañamos en todo el proceso.',
+    cta: 'Escuchar en Capital Radio',
+    url: 'https://www.capitalradio.es/audio/6b12e183d5c37022bd24bb0d/144698970',
+    audio: `${AUDIO}capital-radio-el-balance.mp3`,
+    poster: `${AUDIO}capital-radio-portada.webp`,
+    playY: '64%', // encima de la onda de sonido, sin tapar el título de la portada
   },
 ];
 
@@ -153,12 +169,16 @@ const schema = {
       <p class="eyebrow center">Nos entrevistaron</p>
       <h2 class="display-md center">Por qué cientos de estudiantes se fían de nosotros, descúbrelo</h2>
       <p class="text center">Conversaciones a fondo con medios nacionales sobre Project Robin y lo que hacemos.</p>
-      <div class="press-grid">
+      <div class="press-grid" data-press>
         {
           prensa.map((p) => (
             <article class="press-card">
               <div class="press-media">
-                <YouTube url={p.url} title={`${p.medio}: ${p.title}`} rounded={false} />
+                {p.audio ? (
+                  <AudioPlayer src={p.audio} poster={p.poster} title={`${p.medio}: ${p.title}`} rounded={false} playY={p.playY} />
+                ) : (
+                  <YouTube url={p.url} title={`${p.medio}: ${p.title}`} rounded={false} />
+                )}
               </div>
               <div class="press-body">
                 <p class="medio">
@@ -175,6 +195,7 @@ const schema = {
           ))
         }
       </div>
+      <div class="press-dots" data-press-dots></div>
     </div>
   </section>
 
@@ -184,4 +205,37 @@ const schema = {
     <a class="btn" href="/contacto/?origen=sobre-nosotros">Reserva tu consulta gratuita</a>
   </section>
 </Base>
+
+<script>
+  // Entrevistas en móvil: carrusel deslizable con puntos (en ordenador se ven las tres en fila y los puntos se ocultan)
+  import { pick } from '../i18n/runtime.js';
+
+  const label = pick({
+    es: (n: number) => `Ir a la entrevista ${n}`,
+    en: (n: number) => `Go to interview ${n}`,
+    pt: (n: number) => `Ir para a entrevista ${n}`,
+    br: (n: number) => `Ir para a entrevista ${n}`,
+  });
+
+  const track = document.querySelector<HTMLElement>('[data-press]');
+  const dots = document.querySelector<HTMLElement>('[data-press-dots]');
+  if (track && dots) {
+    const cards = [...track.children] as HTMLElement[];
+    // Distancia entre una tarjeta y la siguiente (ancho + hueco)
+    const step = () => (cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1);
+    cards.forEach((_, k) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', label(k + 1));
+      b.addEventListener('click', () => track.scrollTo({ left: k * step(), behavior: 'smooth' }));
+      dots.appendChild(b);
+    });
+    const mark = () => {
+      const i = Math.min(cards.length - 1, Math.round(track.scrollLeft / step()));
+      [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    };
+    track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+    mark();
+  }
+</script>
 

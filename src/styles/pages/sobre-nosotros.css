@@ -206,23 +206,35 @@
   margin: 14px auto;
   max-width: 900px;
 }
+/* Entrevistas: tres en fila en ordenador; en móvil, carrusel deslizable (ver media query) */
 .page-sobre-nosotros .press-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   margin-top: 40px;
 }
 .page-sobre-nosotros .press-card {
+  display: flex;
+  flex-direction: column;
   background: #fff;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 8px 30px rgba(45, 58, 100, 0.08);
 }
+/* El botón queda abajo del todo para que los tres se alineen aunque los textos midan distinto */
 .page-sobre-nosotros .press-body {
+  flex: 1;
   padding: 26px;
   display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
   gap: 10px;
   justify-items: start;
+}
+.page-sobre-nosotros .press-body > .btn {
+  margin-top: 6px;
+}
+.page-sobre-nosotros .press-dots {
+  display: none;
 }
 .page-sobre-nosotros .medio {
   font-size: 14px;
@@ -251,8 +263,49 @@
   }
 }
 @media (max-width: 900px) {
+  /* Carrusel: se ve una entrevista (siempre empieza por la primera, Intereconomía) y asoma la
+     siguiente para invitar a deslizar. Ocupa todo el ancho de la pantalla, sin el margen lateral. */
   .page-sobre-nosotros .press-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    gap: 16px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 6px var(--gutter) 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .page-sobre-nosotros .press-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .page-sobre-nosotros .press-card {
+    flex: 0 0 min(86%, 420px);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .page-sobre-nosotros .press-body {
+    padding: 22px;
+  }
+  .page-sobre-nosotros .kicker {
+    font-size: 22px;
+  }
+  .page-sobre-nosotros .press-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+  .page-sobre-nosotros .press-dots button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: var(--grey-card);
+    cursor: pointer;
+  }
+  .page-sobre-nosotros .press-dots button.on {
+    background: var(--navy);
   }
   .page-sobre-nosotros .story {
     grid-template-columns: 1fr;

@@ -1,0 +1,31 @@
+---
+import '../styles/components/audio-player.css';
+// Audio "ligero" (p. ej. entrevistas de radio): muestra una portada con botón de play y solo
+// descarga el MP3 al pulsarlo (preload="none"), igual que YouTube.astro hace con los vídeos.
+// `playY`: altura del botón de play sobre la portada (por defecto, en el centro), para no tapar el título.
+const { src, poster, title = 'Audio', ratio = '16 / 9', rounded = true, playY = '50%' } = Astro.props;
+---
+
+<div class:list={['aud', { rounded }]} style={`aspect-ratio:${ratio};--play-y:${playY}`} data-audio data-title={title}>
+  <img src={poster} alt={title} loading="lazy" decoding="async" />
+  <button type="button" class="aud-play" aria-label={`Reproducir: ${title}`}>
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="32" fill="#ecb34f" />
+      <path d="M26 19.5v25L45.5 32z" fill="#2d3a64" />
+    </svg>
+  </button>
+  <audio src={src} preload="none" controls></audio>
+</div>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const box = (e.target as Element)?.closest?.<HTMLElement>('[data-audio]');
+    if (!box || box.classList.contains('is-on')) return;
+    const audio = box.querySelector('audio')!;
+    box.classList.add('is-on');
+    audio.play().catch(() => {});
+    // Mismo evento que los vídeos de YouTube, para que el medidor (src/scripts/analytics.ts) cuente las escuchas
+    const id = 'audio:' + (audio.getAttribute('src') || '').split('/').pop();
+    window.dispatchEvent(new CustomEvent('robin:video-play', { detail: { id, title: box.dataset.title, where: location.pathname } }));
+  });
+</script>
