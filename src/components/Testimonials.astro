@@ -5,7 +5,9 @@ import '../styles/components/testimonials.css';
 // Si sobran vídeos o reseñas, van al final. Los datos están en src/data/site.js.
 import YouTube from './YouTube.astro';
 import { TESTIMONIOS, VIDEOS_TESTIMONIOS } from '../data/site.js';
-const { items = TESTIMONIOS, videos = VIDEOS_TESTIMONIOS } = Astro.props;
+// `ajustarAltura`: el carrusel toma el alto de lo que se está viendo (vídeo o reseña) en vez del de
+// la diapositiva más alta, para que no queden huecos vacíos encima y debajo de los vídeos.
+const { items = TESTIMONIOS, videos = VIDEOS_TESTIMONIOS, ajustarAltura = false } = Astro.props;
 
 const slides = [];
 for (let i = 0; i < Math.max(items.length, videos.length); i++) {
@@ -14,7 +16,7 @@ for (let i = 0; i < Math.max(items.length, videos.length); i++) {
 }
 ---
 
-<div class="tst" data-carousel>
+<div class:list={['tst', { 'tst--ajustada': ajustarAltura }]} data-carousel data-autoheight={ajustarAltura ? '' : undefined}>
   <button type="button" class="arrow prev" aria-label="Anterior" data-prev>‹</button>
   <ul class="track" data-track>
     {
@@ -79,6 +81,20 @@ for (let i = 0; i < Math.max(items.length, videos.length); i++) {
     function mark() {
       const i = current();
       [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+      fit();
+    }
+    // Alto ajustado: la pista mide lo mismo que la diapositiva que se está viendo
+    const auto = root.hasAttribute('data-autoheight');
+    function fit() {
+      if (!auto) return;
+      const c = slides[Math.min(slides.length - 1, Math.max(0, current()))]?.firstElementChild as HTMLElement | null;
+      if (c) track.style.height = `${c.offsetHeight}px`;
+    }
+    if (auto) {
+      // Recalcula si cambia el tamaño de algo (fuentes que cargan, giro del móvil, vídeo que se abre…)
+      const ro = new ResizeObserver(() => fit());
+      slides.forEach((s) => s.firstElementChild && ro.observe(s.firstElementChild));
+      ro.observe(track);
     }
     function stop() {
       stopped = true;

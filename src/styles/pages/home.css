@@ -452,7 +452,7 @@
 .page-home .testi {
   margin-inline: clamp(10px, 1.6vw, 24px);
   background: var(--navy);
-  padding-block: clamp(36px, 5vw, 80px);
+  /* Márgenes azules: ver "TESTIMONIOS: menos azul vacío" al final del archivo */
 }
 .page-home .testi-grid {
   display: grid;
@@ -831,5 +831,20 @@
   }
   .page-home .medios-logos img {
     height: calc(var(--h) * 0.75);
+  }
+}
+
+/* TESTIMONIOS: menos azul vacío. En ordenador, poco margen arriba y aún menos abajo.
+   En móvil, el margen de arriba se queda como estaba, abajo se reduce y el texto y el botón
+   quedan más cerca del vídeo. */
+.page-home .testi {
+  padding-block: clamp(14px, 2vw, 32px) clamp(10px, 1.2vw, 18px);
+}
+@media (max-width: 900px) {
+  .page-home .testi {
+    padding-block: clamp(36px, 5vw, 80px) 14px;
+  }
+  .page-home .testi-grid {
+    gap: 20px;
   }
 }

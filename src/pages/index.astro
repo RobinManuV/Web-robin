@@ -10,7 +10,7 @@ import Recomendador from '../components/Recomendador.astro';
 import Icon from '../components/Icon.astro';
 import GeoHide from '../components/GeoHide.astro';
 import GeoOnly from '../components/GeoOnly.astro';
-import { EQUIPO, CIFRAS, CIFRAS_NOTA, ESPANA_PUBLICADA } from '../data/site.js';
+import { EQUIPO, CIFRAS, CIFRAS_NOTA, ESPANA_PUBLICADA, VIDEOS_TESTIMONIOS } from '../data/site.js';
 
 const todosPaquetes = [
   {
@@ -99,6 +99,10 @@ const equipoFotos = [
   '/wp-content/uploads/2026/10/maria.webp',
   '/wp-content/uploads/2026/10/manuel.webp',
 ];
+
+// Vídeos del carrusel de testimonios solo en la página de inicio: el que iba primero (9av6yvgeb3k)
+// pasa al final y abre el siguiente. Las demás páginas mantienen el orden de site.js.
+const videosInicio = [...VIDEOS_TESTIMONIOS.slice(1), VIDEOS_TESTIMONIOS[0]];
 
 // "Robin en los medios": logos de los medios que nos han entrevistado, cada uno enlaza a su entrevista.
 // `h` = alto del logo en ordenador (los logos anchos van más bajos para que pesen lo mismo a la vista).
@@ -288,7 +292,7 @@ const schema = {
         <p class="text text-cream">Conoce la verdad de quiénes ya volaron a Holanda y hoy te ayudan a que tu propio viaje sea claro, posible y transformador.</p>
         <a class="btn" href="/comunidad/">Ver todos los testimonios</a>
       </div>
-      <Testimonials />
+      <Testimonials videos={videosInicio} ajustarAltura />
     </div>
   </section>
 

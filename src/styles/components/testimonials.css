@@ -153,3 +153,22 @@
     margin-top: 24px;
   }
 }
+
+/* Alto ajustado (prop ajustarAltura, en la página de inicio): la pista mide lo que la diapositiva
+   visible, sin huecos encima y debajo de los vídeos, y los puntos quedan pegados a ella */
+.tst--ajustada {
+  row-gap: 12px;
+}
+.tst--ajustada .track {
+  align-items: flex-start;
+  overflow-y: hidden;
+  transition: height 0.35s ease;
+}
+.tst--ajustada .slide {
+  align-items: flex-start;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tst--ajustada .track {
+    transition: none;
+  }
+}
