@@ -1,8 +1,9 @@
 /* Landing "Destroza tus problemas con Robin" — todo va dentro de .page-bo (clase del <main>) */
 
 .page-bo {
-  --bo-red: #c8402f;
-  --bo-red-2: #e0583f;
+  /* naranja de Robin (el de los botones) en lugar del rojo */
+  --bo-red: var(--accent);
+  --bo-red-2: var(--accent);
   --bo-green: #1f8a5b;
   overflow-x: clip;
 }
@@ -31,7 +32,7 @@
   padding: clamp(14px, 2.8vh, 34px) var(--gutter) clamp(12px, 2.4vh, 26px);
   overflow: hidden;
   background:
-    radial-gradient(55% 45% at 50% 55%, rgba(224, 88, 63, 0.08), transparent 70%),
+    radial-gradient(55% 45% at 50% 55%, rgba(236, 179, 79, 0.1), transparent 70%),
     linear-gradient(180deg, #fff 0%, #fbf7f2 100%);
 }
 .page-bo .bo-scroll.is-auto .bo-sticky {
@@ -230,7 +231,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--bo-red);
+  color: var(--accent-dark);
 }
 .page-bo .bo-hint svg {
   animation: bo-bob 1.4s ease-in-out infinite;
@@ -451,7 +452,7 @@
   opacity: 0.8;
 }
 .page-bo .bo-book-alt a {
-  color: var(--bo-red);
+  color: var(--accent-dark);
 }
 
 /* ---------- 5 · Formulario ---------- */
