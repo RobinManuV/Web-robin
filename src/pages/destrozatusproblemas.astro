@@ -9,6 +9,7 @@ import '../styles/pages/landing-bola.css';
 // "Reserva tu llamada gratis" está visible SIEMPRE: en la escena desde el primer segundo y después en una barra fija.
 // Si la página no puede hacer scroll (algún visor), la animación se reproduce sola.
 // Reservas y leads llegan con la etiqueta "bola". Solo existe en español (SOLO_ES).
+// NO indexable: lleva noindex, no sale en el sitemap (astro.config.mjs) y está en robots.txt.
 //
 // Fotogramas: "bola y casas/" (960×712), 51 elegidos: 1 de cada 4 en las banderolas y 1 de cada 2 en la demolición.
 // Dato: Landelijke Monitor Studentenhuisvesting 2026 → curso 2025/26, ~20.200 viviendas de menos para estudiantes
@@ -59,6 +60,7 @@ const ICON: Record<string, string> = {
 
 <Base
   pageClass="page-bo"
+  noindex
   title="Alojamiento asegurado para estudiar en Holanda | Project Robin"
   description="¿Empiezas la universidad en Holanda? Destroza tus problemas con Robin: alojamiento asegurado desde el principio del proceso, elección de carrera, aplicación y acompañamiento. Reserva tu llamada gratis."
   image={`${IMG}bola-og.jpg`}
