@@ -25,6 +25,7 @@ export default defineConfig({
         !page.includes('/robin-junior-retarwebinar21-11/') &&
         !page.includes('/unitourlisboa/') &&
         !page.includes('/unitourcanarias/') &&
+        !page.includes('/canarias/') &&
         !page.includes('/parkschooltalk/') &&
         !page.includes('/charlascolegios/') &&
         !/\/the-european-experience\/.+-2\/$/.test(page) && // duplicados: canonical a /universidades/<slug>/ // landing de campaña, solo con enlace directo

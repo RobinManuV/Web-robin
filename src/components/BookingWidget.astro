@@ -8,7 +8,9 @@ import CursoField from './CursoField.astro';
 // `cursoOptions` / `cursoLegend` como lista propia de cursos. Sin `extra` el formulario es el de siempre.
 // Slot "fallback": sustituye el «¿Ningún horario te encaja? Escríbenos» (p. ej., para no sacar de la página).
 // `cursoSelected` (opcional): curso marcado por defecto dentro de `cursoOptions` (p. ej. /robin-junior-retarwebinar21-11/).
-const { tag = 'general', compact = false, extra = false, cursoOptions = null, cursoLegend = undefined, cursoSelected = null, submitLabel = 'Confirmar reserva' } = Astro.props;
+// `tz` / `tzLabel` (opcional): zona horaria en la que se enseñan las horas (p. ej. 'Atlantic/Canary' y 'hora de Canarias'
+// en /canarias/). La reserva es la misma: solo cambia cómo se muestran. Por defecto, hora de Madrid.
+const { tz = 'Europe/Madrid', tzLabel = '', tag = 'general', compact = false, extra = false, cursoOptions = null, cursoLegend = undefined, cursoSelected = null, submitLabel = 'Confirmar reserva' } = Astro.props;
 const EDUCACION = ['Bachillerato', 'IB', 'A-levels', 'Liceo', 'Otros'];
 const INTERESES = [
   'Business y Economía',
@@ -22,7 +24,7 @@ const INTERESES = [
 ];
 ---
 
-<div class:list={['booking', { compact }]} data-booking data-tag={tag}>
+<div class:list={['booking', { compact }]} data-booking data-tag={tag} data-tz={tz} data-tz-label={tzLabel || undefined}>
   <p class="b-title">Reserva una hora con nuestro equipo</p>
   <p class="b-sub">Primera consulta gratuita - 30 minutos</p>
 
@@ -141,9 +143,6 @@ const INTERESES = [
     },
   });
 
-  const fmtDay = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'Europe/Madrid' });
-  const fmtTime = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
-  const fmtKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' });
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1).replace('.', '');
 
   // Caché compartida para no pedir la disponibilidad dos veces en la misma página
@@ -156,6 +155,12 @@ const INTERESES = [
 
   document.querySelectorAll('[data-booking]').forEach((root) => {
     const tag = root.dataset.tag || 'general';
+    // Zona horaria en la que se enseñan las horas (data-tz); por defecto, Madrid
+    const timeZone = root.dataset.tz || 'Europe/Madrid';
+    const tzLabel = root.dataset.tzLabel || T.madrid;
+    const fmtDay = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'short', timeZone });
+    const fmtTime = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone });
+    const fmtKey = new Intl.DateTimeFormat('en-CA', { timeZone });
     const $ = (s) => root.querySelector(s);
     const steps = root.querySelectorAll('[data-step]');
     const show = (name) => steps.forEach((s) => (s.hidden = s.dataset.step !== name));
@@ -238,7 +243,7 @@ const INTERESES = [
     function pick(s) {
       chosen = s;
       const d = new Date(s.start);
-      $('[data-chosen]').textContent = `${cap(fmtDay.format(d))} · ${fmtTime.format(d)} (${T.madrid})`;
+      $('[data-chosen]').textContent = `${cap(fmtDay.format(d))} · ${fmtTime.format(d)} (${tzLabel})`;
       status.hidden = true;
       show('form');
       form.querySelector('input[name="name"]').focus();

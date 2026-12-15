@@ -5,7 +5,9 @@ import GeoHide from './GeoHide.astro';
 import LangSwitch from './LangSwitch.astro';
 // `collapsed` (landings sin salida, p. ej. /retarwebinar21-11/): solo se ve el logo. El menú, los botones
 // y la hamburguesa aparecen únicamente al pulsar el logo (que en ese modo no lleva a la home).
-const { collapsed = false } = Astro.props;
+// `locked` (landings SIN NINGUNA salida, p. ej. /canarias/): solo el logo, que no es enlace ni abre nada.
+// No hay menú, ni botones, ni hamburguesa, ni en ordenador ni en móvil.
+const { collapsed = false, locked = false } = Astro.props;
 const path = Astro.url.pathname;
 const isActive = (item) =>
   path === item.href ||
@@ -13,10 +15,14 @@ const isActive = (item) =>
   (item.children || []).some((c) => path.startsWith(c.href));
 ---
 
-<header class:list={['site-header', { 'is-collapsed': collapsed }]} data-header>
+<header class:list={['site-header', { 'is-collapsed': collapsed, 'is-locked': locked }]} data-header>
   <div class="bar">
     {
-      collapsed ? (
+      locked ? (
+        <span class="logo">
+          <img src={SITE.logo} alt="Project Robin" width="80" height="40" />
+        </span>
+      ) : collapsed ? (
         <button class="logo" type="button" aria-label="Project Robin: ver menú" aria-controls="main-navigation" aria-expanded="false" data-logo-toggle>
           <img src={SITE.logo} alt="Project Robin" width="80" height="40" />
         </button>
@@ -27,6 +33,7 @@ const isActive = (item) =>
       )
     }
 
+    {!locked && (<Fragment>
     <nav class="nav" id="main-navigation" aria-label="Menú principal" data-nav>
       <ul class="menu">
         {
@@ -82,6 +89,7 @@ const isActive = (item) =>
     <button class="burger" type="button" aria-label="Abrir menú" aria-controls="main-navigation" aria-expanded="false" data-burger>
       <span></span><span></span><span></span>
     </button>
+    </Fragment>)}
   </div>
 </header>
 

@@ -1,0 +1,209 @@
+/* Landing para estudiantes de Canarias — todo va dentro de .page-cn (clase del <main>). Fondo blanco. */
+
+.page-cn .cn-hero {
+  background: var(--white);
+  color: var(--navy);
+  padding: clamp(20px, 4vw, 48px) var(--gutter) clamp(40px, 6vw, 80px);
+}
+
+/* Ordenador: texto y fechas a la izquierda, reserva a la derecha.
+   Móvil: texto, reserva y, debajo, las fechas. */
+.page-cn .cn-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  grid-template-areas:
+    'head card'
+    'dates card';
+  gap: clamp(24px, 4vw, 56px) clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.page-cn .cn-head {
+  grid-area: head;
+}
+.page-cn .cn-card {
+  grid-area: card;
+}
+.page-cn .cn-dates {
+  grid-area: dates;
+}
+
+.page-cn .cn-pill {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+.page-cn .cn-title {
+  font-family: var(--font-din);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.98;
+  font-size: clamp(38px, 5.2vw, 72px);
+}
+.page-cn .cn-hl {
+  display: block;
+  color: var(--accent);
+}
+.page-cn .cn-lead {
+  margin-top: 20px;
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-weight: 400;
+  line-height: 1.45;
+  max-width: 40ch;
+}
+.page-cn .cn-lead strong {
+  font-weight: 800;
+}
+
+/* Cuenta atrás */
+.page-cn .cn-count {
+  margin-top: 26px;
+}
+.page-cn .cn-count-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.page-cn .cn-count ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 10px;
+}
+.page-cn .cn-count li {
+  min-width: 82px;
+  background: var(--navy);
+  color: var(--cream-text);
+  border-radius: var(--radius);
+  padding: 10px 12px 8px;
+  text-align: center;
+}
+.page-cn .cn-count b {
+  display: block;
+  font-family: var(--font-din);
+  font-size: clamp(32px, 3.6vw, 44px);
+  line-height: 1;
+  color: var(--accent);
+}
+.page-cn .cn-count span {
+  font-size: 13px;
+  font-weight: 600;
+}
+.page-cn .cn-count-done {
+  font-weight: 700;
+}
+
+/* Tarjeta de reserva */
+.page-cn .cn-card {
+  background: var(--white);
+  color: var(--navy);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3vw, 34px);
+  border: 2px solid var(--navy);
+  box-shadow: 0 24px 60px rgba(45, 58, 100, 0.16);
+  scroll-margin-top: 16px;
+}
+.page-cn .cn-card-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+.page-cn .cn-card-title {
+  margin-top: 6px;
+  font-family: var(--font-din);
+  text-transform: uppercase;
+  font-size: clamp(26px, 2.6vw, 32px);
+  line-height: 1.05;
+}
+.page-cn .cn-card-sub {
+  margin: 8px 0 18px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+/* El reservador ya va dentro de la tarjeta: sin su título propio */
+.page-cn .cn-card .b-title,
+.page-cn .cn-card .b-sub {
+  display: none;
+}
+.page-cn .cn-fallback a {
+  font-weight: 700;
+}
+
+/* Fechas clave */
+.page-cn .cn-dates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+/* Por defecto, blancas con borde azul; el 22 de diciembre, azul entera; el 15 de enero, naranja */
+.page-cn .cn-dates li {
+  background: var(--white);
+  border: 2px solid var(--navy);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.page-cn .cn-dates li.is-hoy {
+  background: var(--navy);
+  color: var(--cream-text);
+}
+.page-cn .cn-dates li.is-limite {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--navy);
+}
+.page-cn .cn-date {
+  font-family: var(--font-din);
+  font-size: 24px;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.page-cn .cn-dates h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.page-cn .cn-dates p:last-child {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .page-cn .cn-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'card'
+      'dates';
+  }
+  .page-cn .cn-lead {
+    max-width: none;
+  }
+}
+@media (max-width: 520px) {
+  .page-cn .cn-dates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-cn .cn-count li {
+    min-width: 0;
+    flex: 1;
+  }
+}

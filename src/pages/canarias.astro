@@ -1,0 +1,135 @@
+---
+import '../styles/pages/landing-canarias.css';
+// Landing para estudiantes de Canarias: hay que aplicar YA. Va con el QR / enlace directo (p. ej. tras Unitour Canarias).
+// NO se enlaza desde ninguna parte de la web, no sale en el sitemap, está en robots.txt y lleva noindex.
+// Solo en español (SOLO_ES de src/i18n/config.mjs). Las reservas llegan con la etiqueta TAG.
+//
+// SIN NINGUNA SALIDA A LA WEB (Base `locked`): el logo no es enlace ni abre el menú, ni en ordenador ni en móvil,
+// y el pie es solo la línea legal (aviso legal, privacidad y cookies, que se abren en otra pestaña).
+// Si no le encaja ninguna hora, el reservador ofrece email y teléfono, no la página de contacto.
+//
+// Fechas (calendario escolar de Canarias 2026-2027, BOC n.º 61 de 30/3/2026 y su corrección):
+//   - último día de clase antes de Navidad: martes 22 de diciembre de 2026
+//   - vacaciones de Navidad: del 23 de diciembre de 2026 al 8 de enero de 2027 → se vuelve el lunes 11 de enero
+//   - cierre de los grados Numerus Fixus en Studielink: 15 de enero de 2027
+//
+// El reservador enseña las horas en HORA DE CANARIAS (una menos que Madrid). La reserva y el calendario del
+// equipo siguen en hora de Madrid; el email de recordatorio dice la hora "(hora de Madrid)".
+import Base from '../layouts/Base.astro';
+import BookingWidget from '../components/BookingWidget.astro';
+import { CONTACT } from '../data/site.js';
+
+const TAG = 'canarias';
+// Fin de la cuenta atrás: martes 22 de diciembre de 2026, 23:59:59 en Canarias (UTC+0 en invierno)
+const CIERRE_COLEGIOS = '2026-12-22T23:59:59+00:00';
+
+const fechas = [
+  {
+    fecha: '22 dic',
+    title: 'Último día de clase',
+    text: 'Después cierra la secretaría: ni certificados de notas, ni cartas del colegio, ni firmas.',
+    hoy: true,
+  },
+  {
+    fecha: '23 dic – 8 ene',
+    title: 'Colegios cerrados',
+    text: 'Vacaciones de Navidad en toda Canarias.',
+  },
+  {
+    fecha: '11 – 15 ene',
+    title: 'Solo 5 días',
+    text: 'Cuando vuelvan las clases, una semana para conseguirlo todo, traducirlo y subirlo. Sin margen.',
+  },
+  {
+    fecha: '15 ene',
+    title: 'Cierre en Studielink',
+    text: 'Último día para pedir plaza en los grados con plazas limitadas (Numerus Fixus).',
+    limite: true,
+  },
+];
+---
+
+<Base
+  pageClass="page-cn"
+  title="Canarias: aplica ya, el plazo cierra el 15 de enero | Project Robin"
+  description="El 15 de enero se cierra el plazo y los colegios de Canarias cierran por Navidad tras el 22 de diciembre. Pide ya tus documentos y reserva tu llamada gratis con Project Robin."
+  noindex
+  locked
+>
+  <section class="cn-hero">
+    <div class="cn-inner">
+      <div class="cn-head">
+        <p class="cn-pill">Estudiantes de Canarias</p>
+        <h1 class="cn-title">Aplica ya. <span class="cn-hl">El plazo cierra el 15 de enero.</span></h1>
+        <p class="cn-lead">
+          Y los colegios de Canarias cierran por Navidad después del <strong>martes 22 de diciembre</strong>. Pide
+          esta semana tus documentos al colegio: sin ellos no puedes terminar la solicitud.
+        </p>
+
+        <div class="cn-count" data-cn-count data-until={CIERRE_COLEGIOS}>
+          <p class="cn-count-label">Tu colegio cierra en</p>
+          <ul aria-label="Cuenta atrás hasta el 22 de diciembre">
+            <li><b data-d>–</b><span>días</span></li>
+            <li><b data-h>–</b><span>horas</span></li>
+            <li><b data-m>–</b><span>min</span></li>
+          </ul>
+          <p class="cn-count-done" data-done hidden>Los colegios ya han cerrado. Aún llegas al 15 de enero si te mueves hoy.</p>
+        </div>
+      </div>
+
+      <div class="cn-card" id="reserva">
+        <p class="cn-card-kicker">Gratis · 30 min · Por videollamada</p>
+        <h2 class="cn-card-title">Reserva tu llamada</h2>
+        <p class="cn-card-sub">
+          Te decimos qué documentos pedir al colegio antes del 22 y te ayudamos con la solicitud. Las horas
+          están en <strong>hora de Canarias</strong>.
+        </p>
+        <BookingWidget tag={TAG} compact tz="Atlantic/Canary" tzLabel="hora de Canarias" submitLabel="Reservar mi llamada gratis">
+          <p slot="fallback" class="b-fallback cn-fallback">
+            ¿Ningún horario te encaja? Escríbenos a <a href={`mailto:${CONTACT.email}?subject=Canarias`}>{CONTACT.email}</a>
+            o llámanos al <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a>.
+          </p>
+        </BookingWidget>
+      </div>
+
+      <ol class="cn-dates" aria-label="Fechas clave">
+        {
+          fechas.map((f) => (
+            <li class:list={{ 'is-hoy': f.hoy, 'is-limite': f.limite }}>
+              <p class="cn-date">{f.fecha}</p>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Cuenta atrás hasta que cierran los colegios (data-until)
+  document.querySelectorAll<HTMLElement>('[data-cn-count]').forEach((root) => {
+    const until = new Date(root.dataset.until || '').getTime();
+    const set = (sel: string, v: number) => {
+      const el = root.querySelector(sel);
+      if (el) el.textContent = String(v);
+    };
+    const tick = () => {
+      const left = until - Date.now();
+      if (!(left > 0)) {
+        root.querySelector('ul')?.setAttribute('hidden', '');
+        root.querySelector('.cn-count-label')?.setAttribute('hidden', '');
+        root.querySelector('[data-done]')?.removeAttribute('hidden');
+        return false;
+      }
+      set('[data-d]', Math.floor(left / 864e5));
+      set('[data-h]', Math.floor(left / 36e5) % 24);
+      set('[data-m]', Math.floor(left / 6e4) % 60);
+      return true;
+    };
+    if (tick()) {
+      const id = setInterval(() => tick() || clearInterval(id), 15000);
+    }
+  });
+</script>
