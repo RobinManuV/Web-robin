@@ -1,0 +1,23 @@
+---
+import '../styles/pages/landing-unitourcanarias.css';
+// Landing de la feria Unitour Canarias: la abren los alumnos desde el QR que damos en el stand.
+// Solo lleva el recomendador de carreras (Robin Bachelor Matching Tool®) con la pastilla de la feria.
+// NO se enlaza desde ninguna parte de la web, no sale en el sitemap, está en robots.txt y lleva noindex.
+//
+// El recomendador sale ya abierto en móvil (`open`): casi todos entran por el QR desde el teléfono y
+// en esta página no hay nada más, así que el botón de desplegar solo añadía un toque.
+import Base from '../layouts/Base.astro';
+import Recomendador from '../components/Recomendador.astro';
+---
+
+<Base
+  pageClass="page-utc"
+  title="Unitour Canarias: ¿qué carrera encaja contigo? | Project Robin"
+  description="Haz gratis el test de Project Robin: 14 preguntas en unos 7 minutos y descubre las tres carreras que mejor encajan con tu perfil."
+  noindex
+  minimal
+>
+  <Recomendador open as="h1">
+    <p slot="kicker" class="utc-pill">Unitour Canarias</p>
+  </Recomendador>
+</Base>

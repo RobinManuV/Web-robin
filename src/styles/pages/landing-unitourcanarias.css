@@ -1,0 +1,19 @@
+/* Landing de la feria Unitour Canarias — todo va dentro de .page-utc (clase del <main>) */
+
+/* El recomendador es lo único de la página: menos aire arriba */
+.page-utc .rbmt {
+  padding-top: clamp(28px, 5vw, 64px);
+}
+
+/* Pastilla "Unitour Canarias" encima del nombre de la herramienta */
+.page-utc .utc-pill {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 999px;
+}

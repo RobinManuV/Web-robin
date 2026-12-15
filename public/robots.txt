@@ -13,6 +13,7 @@ Disallow: /webinar19-12/
 Disallow: /retarwebinar21-11/
 Disallow: /robin-junior-retarwebinar21-11/
 Disallow: /unitourlisboa/
+Disallow: /unitourcanarias/
 Disallow: /parkschooltalk/
 Disallow: /charlascolegios/
 Disallow: /destrozatusproblemas/

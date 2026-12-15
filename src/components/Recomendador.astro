@@ -6,21 +6,31 @@ import '../styles/components/recomendador.css';
 // El iframe se ajusta solo a la altura que le manda la app con postMessage:
 //   { type: 'rbmt:height', height: <px> }  → cambia la altura del iframe
 //   { type: 'rbmt:scrollTop' }             → sube la vista al inicio del bloque
+//
+// Opciones para landings donde el recomendador es lo único de la página (p. ej. /unitourcanarias/):
+//   open      → en móvil sale ya abierto, sin el botón de desplegar
+//   as="h1"   → el titular es el h1 de la página
+//   slot "kicker" → algo encima del nombre de la herramienta (p. ej. la pastilla de la feria)
 import { RECOMENDADOR } from '../data/site.js';
-const { id = 'recomendador', bg = '' } = Astro.props;
+const { id = 'recomendador', bg = '', open = false, as: Heading = 'h2' } = Astro.props;
 ---
 
-<section class:list={['section', 'rbmt', bg]} id={id} data-rbmt>
+<section class:list={['section', 'rbmt', bg, { 'is-open': open }]} id={id} data-rbmt>
   <div class="container">
     <div class="center stack stack--18 rbmt-intro">
+      <slot name="kicker" />
       <p class="eyebrow"><span class="rbmt-brand">Robin</span> Bachelor Matching Tool<span class="rbmt-brand">®</span></p>
-      <h2 class="display-md">¿Qué carrera encaja contigo?</h2>
+      <Heading class="display-md">¿Qué carrera encaja contigo?</Heading>
       <p class="lead">Responde 14 preguntas en unos 7 minutos y descubre las tres carreras que mejor encajan con tu perfil. Gratis.</p>
-      <!-- Solo en móvil: el recomendador va plegado y se carga al abrirlo -->
-      <button class="btn rbmt-toggle" type="button" aria-expanded="false" aria-controls={`${id}-app`} data-rbmt-toggle>
-        <span class="rbmt-when-closed">Hacer el test gratis</span>
-        <span class="rbmt-when-open">Ocultar el test</span>
-      </button>
+      <!-- Solo en móvil: el recomendador va plegado y se carga al abrirlo (salvo con `open`) -->
+      {
+        !open && (
+          <button class="btn rbmt-toggle" type="button" aria-expanded="false" aria-controls={`${id}-app`} data-rbmt-toggle>
+            <span class="rbmt-when-closed">Hacer el test gratis</span>
+            <span class="rbmt-when-open">Ocultar el test</span>
+          </button>
+        )
+      }
     </div>
     <div class="rbmt-frame" id={`${id}-app`}>
       <iframe
