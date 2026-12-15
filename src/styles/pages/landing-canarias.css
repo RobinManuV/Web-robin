@@ -52,6 +52,15 @@
   display: block;
   color: var(--accent);
 }
+.page-cn .cn-sub {
+  margin-top: 16px;
+  font-family: var(--font-din);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.05;
+  font-size: clamp(24px, 2.6vw, 34px);
+  color: var(--accent-dark);
+}
 .page-cn .cn-lead {
   margin-top: 20px;
   font-size: clamp(17px, 1.6vw, 20px);
