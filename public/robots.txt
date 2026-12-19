@@ -18,6 +18,6 @@ Disallow: /canarias/
 Disallow: /parkschooltalk/
 Disallow: /charlascolegios/
 Disallow: /destrozatusproblemas/
-Disallow: /valoracionwebinar/
+Disallow: /webinar19-12c/
 
 Sitemap: https://project-robin.com/sitemap-index.xml
