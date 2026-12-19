@@ -1,0 +1,117 @@
+---
+import '../styles/pages/landing-valoracion.css';
+// Landing de valoración del webinar para padres del 19 de diciembre (/valoracionwebinar/).
+// Arriba, 5 logos de Robin (la "R" con el pájaro) en lugar de estrellas: en gris hasta que se elige y en color
+// al elegir. Debajo, el formulario de contacto.
+//
+// Dónde llega la valoración: el formulario solo guarda sus campos fijos, así que la nota se añade al principio del
+// mensaje al enviarlo ("Valoración del webinar 19-12: 4/5"). Además, al elegirla se envía el evento
+// "webinar_rating" a Google Tag Manager (dataLayer) para contar también a quien valora y no deja sus datos.
+// Los leads llegan con la etiqueta "valoracion-webinar-19-12".
+// NO indexable: noindex, fuera del sitemap (astro.config.mjs) y en robots.txt. Solo en español (SOLO_ES).
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+
+const TAG = 'valoracion-webinar-19-12';
+const LOGO = '/wp-content/uploads/2026/12/valoracion/robin-r.webp';
+const textos = ['', 'Mejorable', 'Regular', 'Bien', 'Muy bien', '¡Genial!'];
+---
+
+<Base
+  pageClass="page-va"
+  title="¿Qué te ha parecido el webinar? | Project Robin"
+  description="Valora el webinar para padres de Project Robin y cuéntanos si quieres que te llamemos."
+  noindex
+>
+  <section class="va-hero">
+    <div class="container va-wrap">
+      <p class="va-eyebrow">Webinar para padres · 19 de diciembre</p>
+      <h1 class="display va-h1">¿Qué te ha parecido el webinar?</h1>
+      <p class="lead va-lead">Gracias por acompañarnos. Elige de 1 a 5 Robins: nos ayuda mucho a mejorar.</p>
+
+      <div class="va-rate" data-va data-labels={JSON.stringify(textos)}>
+        <div class="va-robins" role="radiogroup" aria-label="Valoración del webinar, de 1 a 5">
+          {
+            [1, 2, 3, 4, 5].map((n) => (
+              <label class="va-robin" data-n={n}>
+                <input type="radio" name="va-nota" value={n} aria-label={`${n} de 5 — ${textos[n]}`} />
+                <img src={LOGO} alt="" width="317" height="317" draggable="false" />
+              </label>
+            ))
+          }
+        </div>
+        <p class="va-label" data-va-label aria-live="polite">Toca un Robin para valorar</p>
+        <p class="va-thanks" data-va-thanks hidden>¡Gracias por tu valoración! Si quieres que hablemos de tu caso, déjanos tus datos aquí abajo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="va-form" id="formulario">
+    <div class="container va-form-grid">
+      <div class="va-form-copy">
+        <p class="eyebrow text-accent">¿Hablamos?</p>
+        <h2 class="display-md">Te llamamos y resolvemos tus dudas</h2>
+        <p class="lead">Déjanos tus datos y te contactamos en menos de 24 horas laborables. Sin compromiso.</p>
+      </div>
+      <div class="va-form-card">
+        <LeadForm form="contacto" tag={TAG} servicio="Asesoramiento Completo" submitLabel="Quiero que me llaméis" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const box = document.querySelector('[data-va]');
+  if (box) {
+    const labels = JSON.parse(box.dataset.labels || '[]');
+    const robins = [...box.querySelectorAll('.va-robin')];
+    const label = box.querySelector('[data-va-label]');
+    const thanks = box.querySelector('[data-va-thanks]');
+    const base = label.textContent;
+    let nota = 0;
+
+    const paint = (n, preview = false) => {
+      robins.forEach((r) => {
+        const k = Number(r.dataset.n);
+        r.classList.toggle('is-on', k <= n);
+        r.classList.toggle('is-preview', preview && k <= n);
+      });
+      label.textContent = n ? `${labels[n]} · ${n} de 5` : base;
+    };
+
+    robins.forEach((r) => {
+      const n = Number(r.dataset.n);
+      r.addEventListener('mouseenter', () => paint(n, true));
+      r.addEventListener('mouseleave', () => paint(nota));
+      r.querySelector('input').addEventListener('change', () => {
+        nota = n;
+        paint(nota);
+        box.classList.add('is-rated');
+        r.classList.remove('is-pop');
+        void r.offsetWidth;
+        r.classList.add('is-pop');
+        thanks.hidden = false;
+        // Evento para Google Tag Manager (cuenta también a quien no deja sus datos)
+        window.dataLayer?.push({ event: 'webinar_rating', rating: nota, webinar: '19-12' });
+      });
+    });
+
+    // Al enviar el formulario, la valoración va al principio del mensaje (antes de que el formulario lo lea)
+    const form = document.querySelector('.page-va #formulario form');
+    const msg = form?.querySelector('textarea[name="mensaje"]');
+    if (form && msg) {
+      if (!msg.value) msg.value = 'Hola, he estado en el webinar y me gustaría que me llamarais.';
+      // En captura sobre document: se ejecuta antes que el envío del propio formulario
+      document.addEventListener(
+        'submit',
+        (e) => {
+          if (e.target !== form || !nota) return;
+          const linea = `Valoración del webinar 19-12: ${nota}/5`;
+          if (!msg.value.startsWith('Valoración del webinar')) msg.value = `${linea}\n${msg.value}`;
+          else msg.value = msg.value.replace(/^Valoración del webinar[^\n]*/, linea);
+        },
+        true
+      );
+    }
+  }
+</script>

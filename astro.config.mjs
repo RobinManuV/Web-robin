@@ -21,6 +21,7 @@ export default defineConfig({
         !page.includes('/vaparaaholanda/') &&
         !page.includes('/webinar19-12/') &&
         !page.includes('/destrozatusproblemas/') &&
+        !page.includes('/valoracionwebinar/') &&
         !page.includes('/retarwebinar21-11/') &&
         !page.includes('/robin-junior-retarwebinar21-11/') &&
         !page.includes('/unitourlisboa/') &&
