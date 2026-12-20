@@ -19,5 +19,6 @@ Disallow: /parkschooltalk/
 Disallow: /charlascolegios/
 Disallow: /destrozatusproblemas/
 Disallow: /webinar19-12c/
+Disallow: /estafa/
 
 Sitemap: https://project-robin.com/sitemap-index.xml

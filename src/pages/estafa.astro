@@ -1,6 +1,6 @@
 ---
 import '../styles/pages/landing-estafa.css';
-// Landing "Tan bueno que parece una ESTAFA" (/estafa/, provisional). "ESTAFA" es solo el gancho: no se acusa a
+// Landing "Tan bueno que parece una ESTAFA" (/estafa/). "ESTAFA" es solo el gancho: no se acusa a
 // nadie. La página demuestra que las ventajas de estudiar en Holanda son reales.
 //
 // Arriba, el ladrón (imagen de la campaña) entra de puntillas al hacer scroll; van apareciendo 4 ventajas con un
@@ -8,6 +8,7 @@ import '../styles/pages/landing-estafa.css';
 // Si la página no puede hacer scroll (algún visor), la animación se reproduce sola.
 // "Reserva tu llamada gratis" siempre visible (botón en la escena + barra fija); calendario y formulario al final.
 // Reservas y leads con la etiqueta "estafa". Solo existe en español (SOLO_ES).
+// NO indexable (para que "Project Robin estafa" no salga en Google): noindex, fuera del sitemap y en robots.txt.
 //
 // Cifras (revisar si cambian):
 //  - Matrícula UE 2027/28: 2.771 €/año (post del blog matricula-oficial-holanda-2027-2028-2771-euros) → 7,59 €/día
@@ -52,6 +53,7 @@ const robin = [
 
 <Base
   pageClass="page-es"
+  noindex
   title="Estudiar en Holanda: tan bueno que parece una estafa | Project Robin"
   description="Universidad pública por 7,59 € al día, grados de 3 años, en inglés y en universidades del top 100. Parece una estafa, pero es Holanda. Reserva tu llamada gratis."
   image={`${IMG}estafa-og.jpg`}
