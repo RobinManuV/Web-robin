@@ -1,0 +1,309 @@
+---
+import '../styles/pages/landing-estafa.css';
+// Landing "Tan bueno que parece una ESTAFA" (/estafa/, provisional). "ESTAFA" es solo el gancho: no se acusa a
+// nadie. La página demuestra que las ventajas de estudiar en Holanda son reales.
+//
+// Arriba, el ladrón (imagen de la campaña) entra de puntillas al hacer scroll; van apareciendo 4 ventajas con un
+// sello verde "REAL"; al final "ESTAFA" se tacha, el ladrón huye y queda "Ni trampa ni cartón: es Holanda".
+// Si la página no puede hacer scroll (algún visor), la animación se reproduce sola.
+// "Reserva tu llamada gratis" siempre visible (botón en la escena + barra fija); calendario y formulario al final.
+// Reservas y leads con la etiqueta "estafa". Solo existe en español (SOLO_ES).
+//
+// Cifras (revisar si cambian):
+//  - Matrícula UE 2027/28: 2.771 €/año (post del blog matricula-oficial-holanda-2027-2028-2771-euros) → 7,59 €/día
+//  - 5 universidades holandesas en el top 100: THE World University Rankings 2027
+//  - 129.764 estudiantes internacionales de 171 países: Nuffic 2025-26
+//  - Beca DUO: trabajando 32 h/mes (guía de ayudas de Robin Community, oct. 2026)
+import Base from '../layouts/Base.astro';
+import BookingWidget from '../components/BookingWidget.astro';
+import LeadForm from '../components/LeadForm.astro';
+
+const TAG = 'estafa';
+const IMG = '/wp-content/uploads/2026/12/estafa/';
+const MATRICULA = 2771;
+const AL_DIA = (MATRICULA / 365).toFixed(2).replace('.', ',');
+
+// Las 4 que salen en la escena
+const top4 = [
+  { k: `${AL_DIA} €`, t: 'al día de matrícula', d: 'Universidad pública: 2.771 € al año.' },
+  { k: '3 años', t: 'y tienes tu grado', d: 'Sales antes al mercado laboral.' },
+  { k: 'Top 100', t: 'mundial', d: '5 universidades holandesas entre las 100 mejores (THE 2027).' },
+  { k: 'En inglés', t: 'desde el primer día', d: 'Grados enteros en inglés.' },
+];
+
+// Todas las ventajas (sección de abajo)
+const ventajas = [
+  { t: 'Universidad pública barata', d: `2.771 € al año de matrícula para estudiantes europeos. ${AL_DIA} € al día.` },
+  { t: 'Grados de 3 años', d: 'La mayoría de grados universitarios duran 3 años: un año menos que en España.' },
+  { t: 'Universidades top', d: '5 universidades holandesas están entre las 100 mejores del mundo (THE 2027).' },
+  { t: 'Clases en inglés', d: 'Cientos de grados enteros en inglés: tu idioma de trabajo desde la primera clase.' },
+  { t: 'Aprendes haciendo', d: 'Grupos pequeños, proyectos reales y casos prácticos en lugar de memorizar apuntes.' },
+  { t: 'Ayudas del gobierno', d: 'Trabajando unas 8 horas a la semana puedes optar a la beca DUO, además de ayudas para el seguro y el alquiler.' },
+  { t: 'Ambiente internacional', d: 'Más de 129.000 estudiantes internacionales de 171 países.' },
+  { t: 'Puedes trabajar mientras estudias', d: 'Trabajos de estudiante compatibles con las clases, con contrato y nómina.' },
+];
+
+const robin = [
+  'Alojamiento asegurado desde el principio del proceso.',
+  'Elegimos carrera contigo y hacemos tu aplicación contigo.',
+  'Te acompañamos de principio a fin, también al llegar.',
+];
+---
+
+<Base
+  pageClass="page-es"
+  title="Estudiar en Holanda: tan bueno que parece una estafa | Project Robin"
+  description="Universidad pública por 7,59 € al día, grados de 3 años, en inglés y en universidades del top 100. Parece una estafa, pero es Holanda. Reserva tu llamada gratis."
+  image={`${IMG}estafa-og.jpg`}
+>
+  <!-- 1 · ESCENA -->
+  <section class="es-scroll" data-es aria-labelledby="es-h1">
+    <div class="es-sticky">
+      <header class="es-title">
+        <p class="es-pre">Estudiar en Holanda es tan bueno que parece una</p>
+        <h1 class="es-h1" id="es-h1">
+          <span class="es-word" data-es-word>ESTAFA<span class="es-strike" data-es-strike></span></span>
+          <span class="sr-only">. Pero no lo es: es Holanda.</span>
+        </h1>
+        <p class="es-twist" data-es-twist>Ni trampa ni cartón: <strong>es Holanda.</strong></p>
+      </header>
+
+      <div class="es-stage">
+        <ul class="es-facts" aria-label="Lo que parece demasiado bueno">
+          {
+            top4.map((f, i) => (
+              <li class={`es-fact es-fact-${i + 1}`} data-es-fact>
+                <span class="es-real" aria-hidden="true">Real</span>
+                <p class="es-fact-k">{f.k}</p>
+                <p class="es-fact-t">{f.t}</p>
+                <p class="es-fact-d">{f.d}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="es-thief" data-es-thief aria-hidden="true">
+          <picture>
+            <source media="(max-width: 760px)" srcset={`${IMG}ladron-m.webp`} />
+            <img src={`${IMG}ladron.webp`} alt="" width="572" height="720" fetchpriority="high" />
+          </picture>
+        </div>
+      </div>
+
+      <div class="es-actions">
+        <a class="btn es-cta" href="#reserva">Reserva tu llamada gratis</a>
+        <p class="es-hint" data-es-hint aria-hidden="true">
+          <span>Baja y compruébalo</span>
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · TODAS LAS VENTAJAS -->
+  <section class="es-adv">
+    <div class="container">
+      <p class="eyebrow es-orange">Todo comprobado</p>
+      <h2 class="display-md es-adv-h">Lo que Holanda te da (y sí, es verdad)</h2>
+      <ul class="es-cards">
+        {
+          ventajas.map((v) => (
+            <li class="es-card">
+              <span class="es-check" aria-hidden="true" />
+              <h3>{v.t}</h3>
+              <p>{v.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="es-robin">
+        <div>
+          <p class="eyebrow es-orange">Y con Robin, además</p>
+          <h3 class="es-robin-h">Ni sustos ni trampas</h3>
+        </div>
+        <ul>
+          {robin.map((r) => <li>{r}</li>)}
+        </ul>
+        <a class="btn" href="#reserva">Reserva tu llamada gratis</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · RESERVA -->
+  <section class="es-book" id="reserva">
+    <div class="container es-book-grid">
+      <div class="es-book-head">
+        <p class="eyebrow es-orange">Llamada gratis · 30 minutos</p>
+        <h2 class="display-md">¿Sigue pareciéndote demasiado bueno? Pregúntanos.</h2>
+        <p class="lead">Elige hora y te llamamos. Te contamos qué carrera encaja contigo, cómo funciona el alojamiento y cuánto te costará de verdad.</p>
+      </div>
+      <div class="es-book-card">
+        <BookingWidget tag={TAG} compact submitLabel="Reservar mi llamada gratis">
+          <p slot="fallback" class="b-fallback">¿Ningún horario te encaja? <a href="#formulario">Déjanos tus datos</a></p>
+        </BookingWidget>
+      </div>
+      <p class="es-book-alt">¿No te encaja ninguna hora? <a href="#formulario">Déjanos tus datos y te llamamos</a>.</p>
+    </div>
+  </section>
+
+  <!-- 4 · FORMULARIO -->
+  <section class="es-final" id="formulario">
+    <div class="container es-final-grid">
+      <div>
+        <p class="eyebrow es-orange">¿Prefieres que te llamemos?</p>
+        <h2 class="display-md">Déjanos tus datos</h2>
+        <p class="lead">Te contactamos en menos de 24 horas laborables. Sin compromiso (y sin trampa).</p>
+      </div>
+      <div class="es-form-card">
+        <LeadForm form="contacto" tag={TAG} servicio="Asesoramiento Completo" submitLabel="Quiero que me llaméis" />
+      </div>
+    </div>
+    <p class="container es-source">
+      Cifras: matrícula UE 2027/28, THE World University Rankings 2027 y Nuffic 2025-26. Las ayudas dependen de cada caso.
+    </p>
+  </section>
+
+  <div class="es-bar" data-es-bar>
+    <a class="btn" href="#reserva">Reserva tu llamada gratis</a>
+  </div>
+</Base>
+
+<script>
+  // ---------- Escena ----------
+  //   0.00–0.30  el ladrón entra de puntillas desde la derecha
+  //   0.22–0.78  aparecen las 4 ventajas, cada una con su sello "REAL"
+  //   0.80–1.00  "ESTAFA" se tacha, el ladrón huye y sale "Ni trampa ni cartón: es Holanda"
+  const root = document.querySelector('[data-es]');
+  if (root) {
+    const $ = (s) => root.querySelector(s);
+    const thief = $('[data-es-thief]');
+    const strike = $('[data-es-strike]');
+    const word = $('[data-es-word]');
+    const twist = $('[data-es-twist]');
+    const hint = $('[data-es-hint]');
+    const facts = [...root.querySelectorAll('[data-es-fact]')];
+    const sticky = $('.es-sticky');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const seg = (p, a, b) => clamp((p - a) / (b - a));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+    const easeIn = (t) => t * t * t;
+    const easeBack = (t) => 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2);
+
+    root.classList.add('is-js');
+
+    const apply = (p) => {
+      hint.style.opacity = String(1 - seg(p, 0, 0.06));
+      // ladrón: entra (pasitos), se queda mirando y al final huye
+      const inT = easeOut(seg(p, 0, 0.3));
+      const outT = easeIn(seg(p, 0.82, 0.98));
+      const bob = Math.abs(Math.sin(p * 60)) * (1 - inT) * -10;
+      // empieza asomando por la derecha y al final huye por la derecha (sin pasar por encima de las tarjetas)
+      const x = lerp(55, 0, inT) + lerp(0, 220, outT);
+      const rot = lerp(10, 0, inT) + 16 * outT;
+      thief.style.transform = `translate3d(${x}%, ${bob - 18 * outT}%, 0) rotate(${rot}deg)`;
+      thief.style.opacity = String(lerp(0.85, 1, inT) * (1 - outT));
+      // ventajas con sello
+      facts.forEach((f, i) => {
+        const t = seg(p, 0.22 + i * 0.13, 0.34 + i * 0.13);
+        const e = easeBack(t);
+        f.style.opacity = String(clamp(t * 2));
+        f.style.transform = t >= 1 ? 'none' : `translate3d(0, ${(1 - t) * 20}px, 0) scale(${0.7 + 0.3 * e})`;
+        f.classList.toggle('is-real', t >= 1 && p > 0.27 + i * 0.13);
+      });
+      // tachado de ESTAFA y giro final
+      const s = easeOut(seg(p, 0.8, 0.9));
+      strike.style.transform = `scaleX(${s})`;
+      word.classList.toggle('is-struck', s > 0.95);
+      const tw = seg(p, 0.86, 0.95);
+      twist.style.opacity = String(tw);
+      twist.style.transform = `translate3d(0, ${(1 - tw) * 14}px, 0)`;
+      root.classList.toggle('is-done', p > 0.9);
+    };
+
+    // Modo scroll (normal) o automático (si la página no puede hacer scroll, p. ej. dentro de un visor)
+    const isAuto = () => document.documentElement.scrollHeight <= innerHeight + 40;
+    let mode = '';
+    let target = 0;
+    let cur = 0;
+    let raf = 0;
+    let played = false;
+    const readScroll = () => {
+      const r = root.getBoundingClientRect();
+      const top = parseFloat(getComputedStyle(sticky).top) || 0;
+      const total = root.offsetHeight - sticky.offsetHeight;
+      target = clamp((top - r.top) / Math.max(1, total));
+    };
+    const tick = () => {
+      cur += (target - cur) * 0.12;
+      if (Math.abs(target - cur) < 0.0005) cur = target;
+      apply(cur);
+      raf = cur === target ? 0 : requestAnimationFrame(tick);
+    };
+    const onScroll = () => {
+      if (mode !== 'scroll') return;
+      readScroll();
+      if (reduce.matches) {
+        cur = target;
+        apply(cur);
+        return;
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const play = () => {
+      if (played) return;
+      played = true;
+      if (reduce.matches) return apply(1);
+      const D = 4200;
+      const t0 = performance.now();
+      const run = (now) => {
+        const k = Math.min(1, (now - t0) / D);
+        apply(k);
+        if (k < 1) requestAnimationFrame(run);
+      };
+      requestAnimationFrame(run);
+    };
+    const setMode = () => {
+      const next = isAuto() ? 'auto' : 'scroll';
+      if (next === mode) return;
+      mode = next;
+      root.classList.toggle('is-auto', mode === 'auto');
+      if (mode === 'auto') {
+        apply(played ? 1 : 0);
+        setTimeout(play, 500);
+      } else {
+        readScroll();
+        cur = target;
+        apply(cur);
+      }
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', () => {
+      setMode();
+      onScroll();
+    });
+    setMode();
+  }
+
+  // ---------- Barra fija "Reserva tu llamada": visible siempre que el botón de la escena no se vea ----------
+  const bar = document.querySelector('[data-es-bar]');
+  const heroCta = document.querySelector('.page-es .es-cta');
+  const book = document.getElementById('reserva');
+  const form = document.getElementById('formulario');
+  if (bar && heroCta && book && form) {
+    const visible = (el, m = 0) => {
+      const r = el.getBoundingClientRect();
+      return r.bottom > m && r.top < innerHeight - m && r.width > 0;
+    };
+    const sync = () => {
+      bar.classList.toggle('is-on', !visible(heroCta) && !visible(book, innerHeight * 0.2) && !visible(form, innerHeight * 0.2));
+    };
+    addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  }
+
+  const msg = document.querySelector('.page-es #formulario textarea');
+  if (msg && !msg.value) msg.value = 'Hola, quiero información para estudiar en Holanda.';
+</script>
